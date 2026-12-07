@@ -1,5 +1,2 @@
-# mellowcafe
-
-例如
-
+# mellowcafe, lecturer
 
