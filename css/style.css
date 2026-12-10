@@ -1,0 +1,148 @@
+:root {
+--test-colour: #2F6690;
+}
+h1 {
+color: var(--test-colour);
+}
+body {
+border-top: 12px solid
+}
+
+/* 1. MY BRAND: the values from my style tile */
+:root {
+--brand-espresso: #3B2A1A; /* navbar, footer, headings */
+--brand-cream: #F7F1E8; /* page background */
+--brand-charcoal: #2B2B2B; /* body text */
+--brand-orange: #A4501E; /* buttons */
+--font-heading: "Abril Fatface", Georgia, serif;
+--font-body: "Montserrat", Arial, sans-serif;
+--font-special: "Dancing Script", cursive;
+--brand-radius: 8px; /* rounded corners */
+}
+
+/* FONT SETTINGS */
+
+/* Main Heading */
+.hero-title {
+    font-family: var(--font-heading);
+    font-size: 60px;
+    font-weight: 400;
+}
+
+/* Special Subtitle */
+.hero-subtitle {
+    font-family: var(--font-special);
+    font-size: 50px;
+    font-weight: 500;
+}
+
+/* Description */
+.hero-description {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+}
+
+/* Section Headings */
+h2 {
+    font-family: var(--font-heading);
+    font-size: 32px;
+    font-weight: 400;
+}
+
+body, h3 {
+    font-family: var(--font-body);
+}
+
+body {
+    font-weight: 400;
+}
+
+h3 {
+    font-weight: 700;
+}
+
+.hero-section {
+    min-height: 650px;
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-section .container {
+    width: 100%;
+    padding-bottom: 70px;
+}
+
+/* HERO SECTION */
+
+.hero-section {
+    min-height: 650px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+}
+
+/* Carousel Background */
+.hero-section .carousel {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.hero-section .carousel-inner,
+.hero-section .carousel-item {
+    height: 100%;
+}
+
+.hero-section .carousel-item img {
+    width: 100%;
+    height: 650px;
+    object-fit: cover;
+}
+
+/* Dark Overlay */
+.hero-section .carousel-item {
+    position: relative;
+}
+
+.hero-section .carousel-item::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Hero Text */
+.hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-bottom: 100px;
+}
+
+/* Carousel Indicators */
+.hero-section .carousel-indicators {
+    z-index: 3;
+    margin-bottom: 20px;
+}
+
+/* Mobile */
+@media (max-width: 576px) {
+    .hero-section {
+        min-height: 550px;
+    }
+
+    .hero-section .carousel-item img {
+        height: 550px;
+    }
+
+    .hero-content {
+        padding-bottom: 90px;
+    }
+}
