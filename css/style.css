@@ -1,5 +1,5 @@
 :root {
---test-colour: #2F6690;
+--test-colour: #ffffff;
 }
 h1 {
 color: var(--test-colour);
@@ -10,15 +10,17 @@ border-top: 12px solid
 
 /* 1. MY BRAND: the values from my style tile */
 :root {
---brand-espresso: #3B2A1A; /* navbar, footer, headings */
---brand-cream: #F7F1E8; /* page background */
---brand-charcoal: #2B2B2B; /* body text */
---brand-orange: #A4501E; /* buttons */
+--brand-espresso: #A5827E; /* navbar, footer, headings */
+--brand-cream: #ffffff; /* page background */
+--brand-light-cream: #F6F3EC; /* body text */
+--brand-orange: #E2CAC0; /* buttons */
 --font-heading: "Abril Fatface", Georgia, serif;
 --font-body: "Montserrat", Arial, sans-serif;
 --font-special: "Dancing Script", cursive;
 --brand-radius: 8px; /* rounded corners */
 }
+
+
 
 /* FONT SETTINGS */
 
@@ -62,11 +64,6 @@ h3 {
     font-weight: 700;
 }
 
-.hero-section {
-    min-height: 650px;
-    display: flex;
-    align-items: flex-end;
-}
 
 .hero-section .container {
     width: 100%;
@@ -145,4 +142,48 @@ h3 {
     .hero-content {
         padding-bottom: 90px;
     }
+}
+
+/* HERO BUTTONS */
+
+.btn-hero-primary {
+    background-color: var(--brand-orange);
+    color: rgb(0, 0, 0);
+    border: 1px solid var(--brand-orange);
+    border-radius: 40px;
+}
+
+.btn-hero-secondary {
+    background-color: var(--brand-cream);
+    color: var(--brand-espresso);
+    border: 1px solid var(--brand-cream);
+    border-radius: 40px;
+}
+
+/* BUTTON HOVER */
+
+.btn-hero-primary:hover {
+    background-color: var(--brand-espresso);
+    color: white;
+    border-color: var(--brand-espresso);
+}
+
+.btn-hero-secondary:hover {
+    background-color: var(--brand-espresso);
+    color: white;
+    border-color: var(--brand-espresso);
+}
+
+/* HERO TEXT COLOURS */
+
+.hero-title {
+    color: var(--brand-cream);
+}
+
+.hero-subtitle {
+    color: var(--brand-cream);
+}
+
+.hero-description {
+    color: var(--brand-cream);
 }
