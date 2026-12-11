@@ -309,12 +309,11 @@ nav {
     display: flex;
     flex-direction: column;
     justify-content: center;
-    align-items: center;
-    text-align: center;
+    align-items: flex-start;
+    text-align: left;
     color: white;
     padding: 20px;
 }
-
 .video-content h1 {
     font-family: var(--font-heading);
     font-size: 55px;
