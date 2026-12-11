@@ -1,11 +1,575 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>nimalegibi</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mellow Cafe | Contact Us</title>
+
+  <!-- 1. GOOGLE FONTS：完全照搬老师的写法，换成你 Style Guide 里的三种字体 -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <!-- 标题字体：Abril Fatface -->
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap">
+  <!-- Footer Logo 艺术字体：Dancing Script -->
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
+  <!-- 正文字体：Montserrat -->
+  <link rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
+
+  <!-- 2. BOOTSTRAP 5.3.3 CSS（和老师一模一样） -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- 3. 你自己的 CSS 文件（必须放在 Bootstrap 下面，才能覆盖颜色） -->
+  <link href="css/style.css" rel="stylesheet">
 </head>
 <body>
-    
+
+  <!-- ===================================================================== -->
+  <!-- 【朋友负责的部分 1：NAVBAR 导航栏】                                    -->
+  <!-- 等你朋友做好 Navbar 后，直接把她的 <nav>...</nav> 贴在这里              -->
+  <!-- ===================================================================== -->
+ <nav class="navbar navbar-expand-lg bg-dark sticky-top" data-bs-theme="dark">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="contact.html">Mellow Cafe</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+        aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <!-- links go here in Step C -->
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link" aria-current="page" href="index.html">HOME</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="about.html">ABOUT US</a>
+          </li>
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+              aria-expanded="false">MENU</a>
+            <ul class="dropdown-menu">
+              <li><a class="dropdown-item" href="menu-coffee.html">COFFEE</a></li>
+              <li><a class="dropdown-item" href="menu-noncoffee.html">NON-COFFEE</a></li>
+              <li><a class="dropdown-item" href="menu-dessert.html">DESSERT</a></li>
+            </ul>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link active" href="contact.html">CONTACT</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="join.html">JOIN MEMBER</a>
+          </li>
+
+        </ul>
+
+
+
+
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===================================================================== -->
+  <!-- 【朋友负责的部分 2：HERO SECTION 顶部大图】                           -->
+  <!-- 等你朋友做好 Hero 后，直接把她的 <header>...</header> 贴在这里          -->
+  <!-- 提示：记得让你朋友把 Hero 里的 "Reservation" 按钮设为 href="#reservation" -->
+  <!-- ===================================================================== -->
+<header class="hero-section">
+
+    <!-- CAROUSEL: background images -->
+    <div id="heroCarousel" class="carousel slide carousel-fade"
+    data-bs-ride="carousel" data-bs-interval="2000">
+
+        <div class="carousel-inner">
+
+            <div class="carousel-item active">
+                <img src="image/Contact us image/Contact us hero img.png" class="d-block w-100" alt="Coffee and croissant">
+            </div>
+
+            <div class="carousel-item">
+                <img src="image/Contact us image/Contact us hero img 2.png" class="d-block w-100" alt="A cup of coffee">
+            </div>
+
+            <div class="carousel-item">
+                <img src="image/Contact us image/Contact us hero img 3.png" class="d-block w-100" alt="Cosy cafe interior">
+            </div>
+
+        </div>
+
+        <!-- Carousel Indicators -->
+        <div class="carousel-indicators">
+            <button type="button" data-bs-target="#heroCarousel"
+            data-bs-slide-to="0" class="active"
+            aria-current="true" aria-label="Slide 1"></button>
+
+            <button type="button" data-bs-target="#heroCarousel"
+            data-bs-slide-to="1" aria-label="Slide 2"></button>
+
+            <button type="button" data-bs-target="#heroCarousel"
+            data-bs-slide-to="2" aria-label="Slide 3"></button>
+        </div>
+
+    </div>
+
+    <!-- Hero Content -->
+    <div class="container hero-content">
+        <div class="row">
+            <div class="col-12 col-lg-7 text-start">
+
+                <h1 class="hero-title mb-3">
+                    Contact Us
+                </h1>
+
+                <p class="hero-description mb-4">
+                    Looking for a cosy place to relax and enjoy your favourite coffee? 
+                    Visit Mellow Cafe or contact us for more information.
+                </p>
+<!-- =================Whatsapp belum change====================================== -->
+                <div class="d-grid gap-2 d-sm-flex justify-content-start">
+                    <a href="menu-drinks.html" class="btn btn-hero-primary btn-lg px-4">
+                        Whatsapp Us
+                    </a>
+
+                    <a href="contact.html" class="btn btn-hero-primary btn-lg px-4">
+                        Reservation
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+</header>
+
+
+  <!-- ===================================================================== -->
+  <!-- 第一部分：CONTACT INFO（白底 #FFFFFF + 4张 Soft Beige #E2CAC0 卡片）   -->
+  <!-- ===================================================================== -->
+  <section class="bg-white py-5">
+    <div class="container">
+
+      <!-- 标题区：左对齐（和 Wireframe 一样） -->
+      <div class="mb-4">
+        <h2 class="section-title mb-2">Contact Info</h2>
+        <!-- 【改文字这里】：修改 Contact Info 下面的小字介绍 -->
+        <p class="mb-0">Have any questions? Contact us through phone, email.<br class="d-none d-md-inline">
+           We will be happy to assist you.</p>
+      </div>
+
+      <!-- 第一排卡片：3张并排（电脑版 1行3个 col-md-4，手机版 1行1个 col-12） -->
+      <div class="row g-4 mb-4">
+
+        <!-- 卡片 1：Phone Number -->
+        <div class="col-12 col-md-4">
+          <div class="card card-beige h-100 border-0 p-3">
+            <div class="card-body">
+              <h3 class="section-title h5 fw-bold mb-2">Phone Number</h3>
+              <!-- 【改文字这里】：换成你们咖啡厅的电话号码 -->
+              <p class="mb-0">+60 12-345 6789</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片 2：Email -->
+        <div class="col-12 col-md-4">
+          <div class="card card-beige h-100 border-0 p-3">
+            <div class="card-body">
+              <h3 class="section-title h5 fw-bold mb-2">Email</h3>
+              <!-- 【改文字这里】：换成你们咖啡厅的 Email -->
+              <p class="mb-0">mellowcafe@gmail.com</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- 卡片 3：Address -->
+        <div class="col-12 col-md-4">
+          <div class="card card-beige h-100 border-0 p-3">
+            <div class="card-body">
+              <h3 class="section-title h5 fw-bold mb-2">Address</h3>
+              <!-- 【改文字这里】：换成你们咖啡厅的完整地址 -->
+              <p class="mb-0">Lot 3.114 & E3.114, Level 3,<br>
+                 Pavilion Pavilion, Persiaran Jalil Utama,<br>
+                  Bukit Jalil, x57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- 第二排卡片：1张全宽长方形卡片（Visit Us Anytime 营业时间） -->
+      <div class="row">
+        <div class="col-12">
+          <div class="card card-beige border-0 p-3">
+            <div class="card-body">
+              <h3 class="section-title h5 fw-bold mb-3">Visit Us Anytime</h3>
+
+              <!-- 营业时间第 1 行：d-flex justify-content-between 让文字一左一右对齐 -->
+              <div class="d-flex justify-content-between mb-2">
+                <span>Monday to Friday</span>
+                <!-- 【改时间这里】 -->
+                <span>10AM - 10PM</span>
+              </div>
+
+              <!-- 营业时间第 2 行 -->
+              <div class="d-flex justify-content-between">
+                <span>Saturday &amp; Sunday</span>
+                <!-- 【改时间这里】 -->
+                <span>10AM - 10PM</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- 第二部分：FIND YOUR WAY TO MELLOW（暖米色底 #F6F3EC + 点击跳转地图）   -->
+  <!-- ===================================================================== -->
+  <section class="bg-cream py-5">
+    <div class="container">
+
+      <!-- 标题区 -->
+      <div class="mb-4">
+        <h2 class="section-title mb-2">Find Your Way to Mellow</h2>
+        <!-- 【改文字这里】：修改地图上面的小字说明 -->
+        <p class="mb-0">Stop by Mellow Cafe and enjoy a warm cup of coffee in a cosy environment.<br class="d-none d-md-inline">
+           We can't wait to welcome you!</p>
+      </div>
+
+      <!-- 地图图片链接：用 <a> 包住 <img>，用户点击图片就会在新分页打开 Google Maps -->
+      <!-- 【改链接这里】：把 href="..." 换成你真实的 Google Maps 分享链接 -->
+      <a href="https://maps.app.goo.gl/FYDZ1pxJ3Vj5uxne7"
+         target="_blank"
+         class="d-block map-link"
+         data-bs-toggle="tooltip"
+         data-bs-title="Click to open in Google Maps">
+        <!-- 【放照片这里】：把你截取的 Google Maps 地图照片放进 images 文件夹，改名为 map.png -->
+        <img src="image/Contact us image/map.png.png"
+             class="img-fluid w-100 rounded-4"
+             alt="Mellow Cafe location map - click to open Google Maps">
+      </a>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- 第三部分：MAKE A RESERVATION（白底 #FFFFFF + 居中粉色表单框）         -->
+  <!-- 加上 id="reservation"，方便朋友在 Hero 按钮写 href="#reservation" 跳过来 -->
+  <!-- ===================================================================== -->
+  <section id="reservation" class="bg-white py-5">
+    <div class="container">
+
+      <!-- 标题区 -->
+      <div class="mb-4">
+        <h2 class="section-title mb-2">Make A Reservation</h2>
+        <!-- 【改文字这里】：修改订位表单上面的说明文字 -->
+        <p class="mb-0">Planning a visit? Book your table in advance and enjoy a relaxing<br class="d-none d-md-inline">
+          time at Mellow Cafe with coffee and desserts.</p>
+      </div>
+
+      <!-- 居中表单大框：用老师的 row justify-content-center 写法 -->
+      <div class="row justify-content-center">
+        <div class="col-12 col-lg-8">
+
+          <!-- Soft Beige (#E2CAC0) 圆角大盒子 -->
+          <div class="bg-beige rounded-4 p-4 p-md-5">
+
+            <!-- 表单：id="contact-form" 和 novalidate 完全对应老师的 script.js 验证与彩带效果！ -->
+            <form id="contact-form" novalidate>
+
+              <!-- 表单内部 2 列网格（row g-3） -->
+              <div class="row g-3">
+
+                <!-- 第 1 行左边：Name -->
+                <div class="col-12 col-md-6">
+                  <input type="text" class="form-control reservation-input"
+                         id="name" placeholder="Name" required minlength="2">
+                  <div class="invalid-feedback">Please type your name.</div>
+                </div>
+
+                <!-- 第 1 行右边：Email -->
+                <div class="col-12 col-md-6">
+                  <input type="email" class="form-control reservation-input"
+                         id="email" placeholder="Email" required>
+                  <div class="invalid-feedback">Please type a valid email.</div>
+                </div>
+
+                <!-- 第 2 行左边：Date -->
+                <div class="col-12 col-md-6">
+                  <input type="text" class="form-control reservation-input"
+                         id="date" placeholder="Date (e.g. 20 Dec 2026)" required>
+                  <div class="invalid-feedback">Please enter your preferred date.</div>
+                </div>
+
+                <!-- 第 2 行右边：Time -->
+                <div class="col-12 col-md-6">
+                  <input type="text" class="form-control reservation-input"
+                         id="time" placeholder="Time (e.g. 2:00 PM)" required>
+                  <div class="invalid-feedback">Please enter your preferred time.</div>
+                </div>
+
+                <!-- 第 3 行左边：Guest -->
+                <div class="col-12 col-md-6">
+                  <input type="text" class="form-control reservation-input"
+                         id="guest" placeholder="Guest (e.g. 2 Pax)" required>
+                  <div class="invalid-feedback">Please enter number of guests.</div>
+                </div>
+
+                <!-- 第 3 行右边：Table -->
+                <div class="col-12 col-md-6">
+                  <input type="text" class="form-control reservation-input"
+                         id="table" placeholder="Table (e.g. Window / Indoor)" required>
+                  <div class="invalid-feedback">Please choose a table preference.</div>
+                </div>
+
+                <!-- 第 4 行全宽：Remarks 备注 -->
+                <div class="col-12">
+                  <textarea class="form-control reservation-textarea"
+                            id="remarks" rows="4" placeholder="Remarks"></textarea>
+                </div>
+
+              </div>
+
+              <!-- 底部居中按钮：Book Now -->
+              <div class="text-center mt-4">
+                <button type="submit" class="btn btn-book px-5 py-2"
+                        data-bs-toggle="tooltip"
+                        data-bs-title="Click to confirm your table booking">
+                  Book Now
+                </button>
+              </div>
+
+              <!-- 提交成功提示框：完全照搬老师的 #form-thanks（提交成功后会自动显示并喷彩带） -->
+              <div id="form-thanks" class="alert alert-success d-none mt-3 text-center" role="alert">
+                Thank you! Your reservation at Mellow Cafe has been received.
+              </div>
+
+            </form>
+
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- 第四部分：FREQUENTLY ASKED QUESTION（暖米色底 #F6F3EC + 左右两栏手风琴） -->
+  <!-- ===================================================================== -->
+  <section class="bg-cream py-5">
+    <div class="container">
+
+      <!-- 左右两栏布局：左边占 4 格 (col-lg-4)，右边手风琴占 8 格 (col-lg-8) -->
+      <div class="row g-4 g-lg-5 align-items-start">
+
+        <!-- 左栏：FAQ 大标题 + 小字 -->
+        <div class="col-12 col-lg-4">
+          <h2 class="section-title mb-3">Frequently<br>asked question</h2>
+          <!-- 【改文字这里】：修改 FAQ 左侧的小字说明 -->
+          <p class="mb-0">Looking for answers? Explore our FAQs to learn more about Mellow Cafe.</p>
+        </div>
+
+        <!-- 右栏：7条折叠问题（完全照搬老师 contact.html 的 Bootstrap Accordion 结构） -->
+        <div class="col-12 col-lg-8">
+          <div class="accordion" id="faq">
+
+            <!-- 问题 1 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false">
+                  1. Do I need to make a reservation before visiting?
+                </button>
+              </h3>
+              <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  No, walk-in customers are welcome! However, we recommend making a reservation in advance to secure your table.
+                </div>
+              </div>
+            </div>
+
+            <!-- 问题 2 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false">
+                  2. What are your opening hours?
+                </button>
+              </h3>
+              <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  We are open from Monday to Sunday, 10:00 AM to 10:00 PM. Feel free to visit us anytime during our opening hours!
+                </div>
+              </div>
+            </div>
+
+            <!-- 问题 3 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false">
+                  3. Where is Mellow Cafe located?
+                </button>
+              </h3>
+              <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  We are located at Lot 3.114 & E3.114, Level 3, Pavilion Kuala Lumpur, Bukit Bintang, Kuala Lumpur.
+                </div>
+              </div>
+            </div>
+
+            <!-- 问题 4 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false">
+                  4. Do you offer coffee and non-coffee drinks?
+                </button>
+              </h3>
+              <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  Yes! We offer different choices of coffee, non-coffee drinks and desserts for our customers.
+                </div>
+              </div>
+            </div>
+
+            <!-- 问题 5 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq5" aria-expanded="false">
+                  5. How can I contact Mellow Cafe?
+                </button>
+              </h3>
+              <div id="faq5" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  You can contact us through WhatsApp, phone or email if you have any questions or need help with your reservation.
+                </div>
+              </div>
+            </div>
+
+            <!-- 问题 6 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq6" aria-expanded="false">
+                  6. How can I become a member?
+                </button>
+              </h3>
+              <div id="faq6" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  Customers need to walk-in for register and you will receive a member card.
+                </div>
+              </div>
+            </div>
+
+            <!-- 问题 7 -->
+            <div class="accordion-item">
+              <h3 class="accordion-header">
+                <button class="accordion-button collapsed" type="button"
+                        data-bs-toggle="collapse" data-bs-target="#faq7" aria-expanded="false">
+                  7. Do members get special discounts?
+                </button>
+              </h3>
+              <div id="faq7" class="accordion-collapse collapse" data-bs-parent="#faq">
+                <div class="accordion-body">
+                  Yes! Members can enjoy special promotions, discounts and other rewards.
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ===================================================================== -->
+  <!-- 第五部分：FOOTER 底部栏（Dusty Rose #A5827E + 白字 + 4栏布局）        -->
+  <!-- ===================================================================== -->
+  <footer class="bg-rose text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- 第 1 栏：Mellow Cafe 艺术字 Logo + 4 个社交媒体图标 -->
+        <div class="col-12 col-lg-4">
+          <p class="footer-brand mb-3">Mellow Cafe</p>
+
+          <!-- 社交媒体图标行：d-flex gap-3 让 4 个图标横向排列 -->
+          <!-- 【放图标这里】：从 Figma 导出 4 个白色图标放进 images 文件夹，把 href="#" 换成你们的账号链接 -->
+          <div class="d-flex gap-3">
+            <a href="#" target="_blank">
+              <img src="images/icon-facebook.png" alt="Facebook" width="24" height="24">
+            </a>
+            <a href="#" target="_blank">
+              <img src="images/icon-tiktok.png" alt="TikTok" width="24" height="24">
+            </a>
+            <a href="#" target="_blank">
+              <img src="images/icon-whatsapp.png" alt="WhatsApp" width="24" height="24">
+            </a>
+            <a href="#" target="_blank">
+              <img src="images/icon-instagram.png" alt="Instagram" width="24" height="24">
+            </a>
+          </div>
+        </div>
+
+        <!-- 第 2 栏：Quick Links（主要页面跳转，记得之后和朋友核对 HTML 文件名） -->
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="h6 fw-bold mb-3">Quick Links</h3>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+            <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Menu</a></li>
+            <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></li>
+            <li class="mb-2"><a href="join.html" class="text-white text-decoration-none">Join Member</a></li>
+            
+          </ul>
+        </div>
+
+        <!-- 第 3 栏：Category（菜单分类，对应你 Slide 写的 menu categories） -->
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="h6 fw-bold mb-3">Category</h3>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Coffee</a></li>
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Non-Coffee</a></li>
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Cakes</a></li>
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Pastries</a></li>
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Ice- Cream</a></li>
+          </ul>
+        </div>
+
+        <!-- 第 4 栏：Contact Us（联系资料与营业时间） -->
+        <div class="col-12 col-md-4 col-lg-4">
+          <h3 class="h6 fw-bold mb-3">Contact Us</h3>
+          <!-- 【改文字这里】：和上面 Contact Info 保持一致即可 -->
+          <p class="small mb-2">+60 12-345 6789</p>
+          <p class="small mb-2">mellowcafe@gmail.com</p>
+          <p class="small mb-2">Location: Lot 3.114 & E3.114, Level 3, Pavilion Pavilion, Persiaran Jalil Utama, Bukit Jalil, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</p>
+        </div>
+
+      </div>
+    </div>
+  </footer>
+
+
+  <!-- ===================================================================== -->
+  <!-- 底部 JS 文件：完全照搬老师的 contact.html，保证表单验证 + 彩带特效正常 -->
+  <!-- ===================================================================== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
+  <script src="js/script.js"></script>
 </body>
 </html>
