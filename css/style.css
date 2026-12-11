@@ -4,20 +4,48 @@
 h1 {
 color: var(--test-colour);
 }
-body {
-border-top: 12px solid
-}
+
 
 /* 1. MY BRAND: the values from my style tile */
 :root {
---brand-espresso: #A5827E; /* navbar, footer, headings */
+--brand-espresso: rgb(165, 130, 126); /* navbar, footer, headings */
 --brand-cream: #ffffff; /* page background */
---brand-light-cream: #F6F3EC; /* body text */
+--brand-light-cream: rgb(246, 243, 236); /* body text */
 --brand-orange: #E2CAC0; /* buttons */
 --font-heading: "Abril Fatface", Georgia, serif;
 --font-body: "Montserrat", Arial, sans-serif;
 --font-special: "Dancing Script", cursive;
 --brand-radius: 8px; /* rounded corners */
+}
+
+/* 2. BOOTSTRAP: use my brand */
+:root {
+--bs-body-bg: var(--brand-cream);
+--bs-body-color: var(--brand-charcoal);
+--bs-body-font-family: var(--font-body);
+--bs-body-font-size: 1rem;
+--bs-body-line-height: 1.6;
+--bs-heading-color: #000000;
+--bs-border-radius: var(--brand-radius);
+--bs-dark-rgb: 165, 130, 126;
+--bs-light-rgb: 246, 243, 236;
+--bs-tertiary-bg-rgb: 255, 255, 255;
+}
+
+/*NAVIGATION BAR SETTING */
+
+.mellow-navbar {
+    background-color: #A5827E;
+}
+
+
+.navbar-nav {
+    gap: 25px;
+}
+
+/* 4. DARK PARTS (the navbar): the Menu dropdown too */
+[data-bs-theme="dark"] {
+--bs-body-bg: var(--brand-espresso);
 }
 
 
