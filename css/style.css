@@ -38,6 +38,14 @@ border-top: 12px solid
     font-weight: 500;
 }
 
+/*Menu Subtitle*/
+.hero-text {
+    font-family: var(--font-body);
+    font-size: 36px;
+    font-weight: 600;
+    color:#ffffff
+}
+
 /* Description */
 .hero-description {
     font-family: var(--font-body);
@@ -46,10 +54,18 @@ border-top: 12px solid
 }
 
 /* Section Headings */
+h1{ font-family: var(--font-heading);
+    font-size: 48px;
+    font-weight: 400;
+    color: #1e1e1e;
+}
+
+
 h2 {
     font-family: var(--font-heading);
     font-size: 32px;
     font-weight: 400;
+    
 }
 
 body, h3 {
@@ -129,6 +145,13 @@ h3 {
     margin-bottom: 20px;
 }
 
+.menu-section-title {
+    text-align: center;
+    padding-bottom: 20px; 
+    margin-bottom: 30px;  
+    border-bottom: 1px solid var(--brand-espresso);
+}
+
 /* Mobile */
 @media (max-width: 576px) {
     .hero-section {
@@ -160,6 +183,21 @@ h3 {
     border-radius: 40px;
 }
 
+/* Menu Buttons*/
+
+.menu-category-btn {
+    background-color: var(--brand-orange);
+    color: var(--brand-cream);
+    font-family: var(--font-body);
+    font-weight: 600;
+    border: 1px solid var(--brand-orange);
+    border-radius: 40px;
+    padding: 8px 28px;
+    transition: all 0.3s ease;
+}
+
+
+
 /* BUTTON HOVER */
 
 .btn-hero-primary:hover {
@@ -173,6 +211,14 @@ h3 {
     color: white;
     border-color: var(--brand-espresso);
 }
+
+.menu-category-btn:hover,
+.menu-category-btn.active {
+    background-color: var(--brand-espresso);
+    color: var(--brand-cream);
+    border-color: var(--brand-espresso);
+}
+
 
 /* HERO TEXT COLOURS */
 
