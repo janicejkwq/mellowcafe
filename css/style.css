@@ -9,9 +9,9 @@ color: var(--test-colour);
 
 /* 1. MY BRAND: the values from my style tile */
 :root {
---brand-espresso: rgb(165, 130, 126); /* navbar, footer, headings */
+--brand-espresso: #a5827e; /* navbar, footer, headings */
 --brand-cream: rgb(255, 255, 255); /* page background */
---brand-light-cream: rgb(246, 243, 236); /* body text */
+--brand-light-cream: #f6f3ec; /* body text */
 --brand-orange: #E2CAC0; /* buttons */
 --brand-black: #000000; 
 --font-heading: "Abril Fatface", Georgia, serif;
@@ -260,6 +260,159 @@ nav {
 
 .hero-description {
     color: var(--brand-cream);
+}
+
+
+
+
+/* 23. LOADING SCREEN: my logo in the middle until the page is ready */
+.loader {
+position: fixed;
+inset: 0;
+z-index: 3000;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: center;
+gap: 24px;
+background: var(--brand-espresso);
+animation: loader-hide 0.6s 5s forwards;
+}
+@keyframes loader-hide {
+to { opacity: 0; visibility: hidden; }
+}
+
+.loader-logo {
+width: 160px;
+animation: loader-pulse 1.2s ease-in-out infinite alternate;
+}
+.loader-text {
+margin: 0;
+color: var(--brand-cream);
+font-weight: 600;
+letter-spacing: 0.2em;
+text-transform: uppercase;
+font-variant-numeric: tabular-nums;
+}
+
+.loader.done {
+opacity: 0;
+visibility: hidden;
+transition: opacity 0.6s, visibility 0.6s;
+}
+
+@keyframes loader-pulse {
+to { transform: scale(1.06); }
+}
+@media (prefers-reduced-motion: reduce) {
+.loader-logo {
+animation: none;
+}
+.loader.done {
+transition: none;
+}
+}
+
+
+
+
+/*/////////////////////////////////*/
+/* JOIN MEMBER HERO SECTION */
+
+.member-hero {
+    height: 650px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    margin-top: 0;
+    z-index: 1;
+}
+
+/* Background Image */
+
+.member-hero-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+}
+
+
+
+/* Hero Content */
+
+.member-hero .container {
+    width: 100%;
+    padding-bottom: 70px;
+}
+
+.member-hero-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-bottom: 100px;
+}
+
+/* Hero Title */
+
+.member-hero-title {
+    font-family: var(--font-heading);
+    font-size: 64px;
+    font-weight: 400;
+    color: var(--brand-black);
+}
+
+/* Hero Description */
+
+.member-hero-description {
+    font-family: var(--font-body);
+    font-size: 20px;
+    font-weight: 400;
+    color: var(--brand-black);
+}
+
+/* Mobile Hero */
+
+@media (max-width: 576px) {
+
+    .member-hero {
+        height: 750px;
+        min-height: 750px;
+        align-items: flex-end;
+    }
+
+    .member-hero .container.member-hero-content {
+        padding-top: 0 !important;
+        padding-bottom: 35px !important;
+        transform: none !important;
+        margin-top: 0;
+    }
+
+    .member-hero .row {
+        width: 100%;
+    }
+
+}
+
+/* JOIN MEMBER HERO BUTTON */
+
+.btn-member-hero {
+    background-color: #a5827e;
+    color: #ffffff;
+    border: 1px solid #a5827e;
+    border-radius: 40px;
+}
+
+/* Hover Effect */
+
+.btn-member-hero:hover {
+    background-color: #f6f3ec;
+    color: #000000;
+    border-color: #f6f3ec;
 }
 
 
