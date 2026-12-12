@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Mellow Cafe | Contact Us</title>
 
-  <!-- 1. GOOGLE FONTS：完全照搬老师的写法，换成你 Style Guide 里的三种字体 -->
+ 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <!-- 标题字体：Abril Fatface -->
@@ -21,15 +21,14 @@
   <!-- 2. BOOTSTRAP 5.3.3 CSS（和老师一模一样） -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- 3. 你自己的 CSS 文件（必须放在 Bootstrap 下面，才能覆盖颜色） -->
+  <!-- 3. CSS 文件（必须放在 Bootstrap 下面，才能覆盖颜色） -->
   <link href="css/style.css" rel="stylesheet">
 </head>
+
+
 <body>
 
-  <!-- ===================================================================== -->
-  <!-- 【朋友负责的部分 1：NAVBAR 导航栏】                                    -->
-  <!-- 等你朋友做好 Navbar 后，直接把她的 <nav>...</nav> 贴在这里              -->
-  <!-- ===================================================================== -->
+
   <nav class="navbar navbar-expand-lg bg-dark sticky-top" data-bs-theme="dark">
     <div class="container">
       <a class="navbar-brand fw-bold" href="index.html">
@@ -76,11 +75,7 @@
     </div>
   </nav>
 
-  <!-- ===================================================================== -->
-  <!-- 【朋友负责的部分 2：HERO SECTION 顶部大图】                           -->
-  <!-- 等你朋友做好 Hero 后，直接把她的 <header>...</header> 贴在这里          -->
-  <!-- 提示：记得让你朋友把 Hero 里的 "Reservation" 按钮设为 href="#reservation" -->
-  <!-- ===================================================================== -->
+ 
 <header class="hero-section">
 
     <!-- CAROUSEL: background images -->
@@ -149,16 +144,14 @@
 </header>
 
 
-  <!-- ===================================================================== -->
-  <!-- 第一部分：CONTACT INFO（白底 #FFFFFF + 4张 Soft Beige #E2CAC0 卡片）   -->
-  <!-- ===================================================================== -->
+
+  <!-- 第一部分：CONTACT INFO-->
   <section class="bg-white py-5">
     <div class="container">
 
       <!-- 标题区：左对齐（和 Wireframe 一样） -->
       <div class="mb-4">
         <h2 class="section-title mb-2">Contact Info</h2>
-        <!-- 【改文字这里】：修改 Contact Info 下面的小字介绍 -->
         <p class="mb-0">Have any questions? Contact us through phone, email.<br class="d-none d-md-inline">
            We will be happy to assist you.</p>
       </div>
@@ -171,7 +164,6 @@
           <div class="card card-beige h-100 border-0 p-3">
             <div class="card-body">
               <h3 class="section-title h5 fw-bold mb-2">Phone Number</h3>
-              <!-- 【改文字这里】：换成你们咖啡厅的电话号码 -->
               <p class="mb-0">+60 12-345 6789</p>
             </div>
           </div>
@@ -182,7 +174,6 @@
           <div class="card card-beige h-100 border-0 p-3">
             <div class="card-body">
               <h3 class="section-title h5 fw-bold mb-2">Email</h3>
-              <!-- 【改文字这里】：换成你们咖啡厅的 Email -->
               <p class="mb-0">mellowcafe@gmail.com</p>
             </div>
           </div>
@@ -193,7 +184,6 @@
           <div class="card card-beige h-100 border-0 p-3">
             <div class="card-body">
               <h3 class="section-title h5 fw-bold mb-2">Address</h3>
-              <!-- 【改文字这里】：换成你们咖啡厅的完整地址 -->
               <p class="mb-0">Lot 3.114 & E3.114, Level 3,<br>
                  Pavilion Pavilion, Persiaran Jalil Utama,<br>
                   Bukit Jalil, x57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</p>
@@ -213,14 +203,12 @@
               <!-- 营业时间第 1 行：d-flex justify-content-between 让文字一左一右对齐 -->
               <div class="d-flex justify-content-between mb-2">
                 <span>Monday to Friday</span>
-                <!-- 【改时间这里】 -->
                 <span>10AM - 10PM</span>
               </div>
 
               <!-- 营业时间第 2 行 -->
               <div class="d-flex justify-content-between">
                 <span>Saturday &amp; Sunday</span>
-                <!-- 【改时间这里】 -->
                 <span>10AM - 10PM</span>
               </div>
             </div>
@@ -232,28 +220,25 @@
   </section>
 
 
-  <!-- ===================================================================== -->
-  <!-- 第二部分：FIND YOUR WAY TO MELLOW（暖米色底 #F6F3EC + 点击跳转地图）   -->
-  <!-- ===================================================================== -->
+
+  <!-- 第二部分：FIND YOUR WAY TO MELLOW -->
+
   <section class="bg-cream py-5">
     <div class="container">
 
       <!-- 标题区 -->
       <div class="mb-4">
         <h2 class="section-title mb-2">Find Your Way to Mellow</h2>
-        <!-- 【改文字这里】：修改地图上面的小字说明 -->
         <p class="mb-0">Stop by Mellow Cafe and enjoy a warm cup of coffee in a cosy environment.<br class="d-none d-md-inline">
            We can't wait to welcome you!</p>
       </div>
 
-      <!-- 地图图片链接：用 <a> 包住 <img>，用户点击图片就会在新分页打开 Google Maps -->
-      <!-- 【改链接这里】：把 href="..." 换成你真实的 Google Maps 分享链接 -->
+
       <a href="https://maps.app.goo.gl/FYDZ1pxJ3Vj5uxne7"
          target="_blank"
          class="d-block map-link"
          data-bs-toggle="tooltip"
          data-bs-title="Click to open in Google Maps">
-        <!-- 【放照片这里】：把你截取的 Google Maps 地图照片放进 images 文件夹，改名为 map.png -->
         <img src="image/Contact us image/map.png.png"
              class="img-fluid w-100 rounded-4"
              alt="Mellow Cafe location map - click to open Google Maps">
@@ -263,17 +248,15 @@
   </section>
 
 
-  <!-- ===================================================================== -->
-  <!-- 第三部分：MAKE A RESERVATION（白底 #FFFFFF + 居中粉色表单框）         -->
-  <!-- 加上 id="reservation"，方便朋友在 Hero 按钮写 href="#reservation" 跳过来 -->
-  <!-- ===================================================================== -->
+  <!-- 第三部分：MAKE A RESERVATION-->
+  <!-- 加上 id="reservation"，janice 在 Hero 按钮写 href="#reservation" 跳过来 -->
+
   <section id="reservation" class="bg-white py-5">
     <div class="container">
 
       <!-- 标题区 -->
       <div class="mb-4">
         <h2 class="section-title mb-2">Make A Reservation</h2>
-        <!-- 【改文字这里】：修改订位表单上面的说明文字 -->
         <p class="mb-0">Planning a visit? Book your table in advance and enjoy a relaxing<br class="d-none d-md-inline">
           time at Mellow Cafe with coffee and desserts.</p>
       </div>
@@ -285,7 +268,7 @@
           <!-- Soft Beige (#E2CAC0) 圆角大盒子 -->
           <div class="bg-beige rounded-4 p-4 p-md-5">
 
-            <!-- 表单：id="contact-form" 和 novalidate 完全对应老师的 script.js 验证与彩带效果！ -->
+            <!-- 表单：id="contact-form" 和 novalidate 完全对应老师的 script.js 验证与彩带效果 -->
             <form id="contact-form" novalidate>
 
               <!-- 表单内部 2 列网格（row g-3） -->
@@ -350,7 +333,7 @@
                 </button>
               </div>
 
-              <!-- 提交成功提示框：完全照搬老师的 #form-thanks（提交成功后会自动显示并喷彩带） -->
+              <!-- 提交成功提示框：提交成功后会自动显示并喷彩带 -->
               <div id="form-thanks" class="alert alert-success d-none mt-3 text-center" role="alert">
                 Thank you! Your reservation at Mellow Cafe has been received.
               </div>
@@ -365,9 +348,9 @@
   </section>
 
 
-  <!-- ===================================================================== -->
-  <!-- 第四部分：FREQUENTLY ASKED QUESTION（暖米色底 #F6F3EC + 左右两栏手风琴） -->
-  <!-- ===================================================================== -->
+
+  <!-- 第四部分：FREQUENTLY ASKED QUESTION -->
+
   <section class="bg-cream py-5">
     <div class="container">
 
@@ -377,11 +360,10 @@
         <!-- 左栏：FAQ 大标题 + 小字 -->
         <div class="col-12 col-lg-4">
           <h2 class="section-title mb-3">Frequently<br>asked question</h2>
-          <!-- 【改文字这里】：修改 FAQ 左侧的小字说明 -->
           <p class="mb-0">Looking for answers? Explore our FAQs to learn more about Mellow Cafe.</p>
         </div>
 
-        <!-- 右栏：7条折叠问题（完全照搬老师 contact.html 的 Bootstrap Accordion 结构） -->
+        <!-- 右栏：7条折叠问题 Bootstrap Accordion 结构） -->
         <div class="col-12 col-lg-8">
           <div class="accordion" id="faq">
 
@@ -499,9 +481,9 @@
   </section>
 
 
-  <!-- ===================================================================== -->
+
   <!-- 第五部分：FOOTER 底部栏（Dusty Rose #A5827E + 白字 + 4栏布局）        -->
-  <!-- ===================================================================== -->
+
   <footer class="bg-rose text-white py-5">
     <div class="container">
       <div class="row g-4">
@@ -511,7 +493,6 @@
           <p class="footer-brand mb-3">Mellow Cafe</p>
 
           <!-- 社交媒体图标行：d-flex gap-3 让 4 个图标横向排列 -->
-          <!-- 【放图标这里】：从 Figma 导出 4 个白色图标放进 images 文件夹，把 href="#" 换成你们的账号链接 -->
           <div class="d-flex gap-3">
             <a href="#" target="_blank">
               <img src="images/icon-facebook.png" alt="Facebook" width="24" height="24">
@@ -528,20 +509,20 @@
           </div>
         </div>
 
-        <!-- 第 2 栏：Quick Links（主要页面跳转，记得之后和朋友核对 HTML 文件名） -->
+        <!-- 第 2 栏：Quick Links-->
         <div class="col-6 col-md-4 col-lg-2">
           <h3 class="h6 fw-bold mb-3">Quick Links</h3>
           <ul class="list-unstyled small">
             <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
             <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
-            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Menu</a></li>
+            <li class="mb-2"><a href="menu-dessert.html" class="text-white text-decoration-none">Menu</a></li>
             <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></li>
             <li class="mb-2"><a href="join.html" class="text-white text-decoration-none">Join Member</a></li>
             
           </ul>
         </div>
 
-        <!-- 第 3 栏：Category（菜单分类，对应你 Slide 写的 menu categories） -->
+        <!-- 第 3 栏：Category -->
         <div class="col-6 col-md-4 col-lg-2">
           <h3 class="h6 fw-bold mb-3">Category</h3>
           <ul class="list-unstyled small">
@@ -556,7 +537,6 @@
         <!-- 第 4 栏：Contact Us（联系资料与营业时间） -->
         <div class="col-12 col-md-4 col-lg-4">
           <h3 class="h6 fw-bold mb-3">Contact Us</h3>
-          <!-- 【改文字这里】：和上面 Contact Info 保持一致即可 -->
           <p class="small mb-2">+60 12-345 6789</p>
           <p class="small mb-2">mellowcafe@gmail.com</p>
           <p class="small mb-2">Location: Lot 3.114 & E3.114, Level 3, Pavilion Pavilion, Persiaran Jalil Utama, Bukit Jalil, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</p>
@@ -567,9 +547,9 @@
   </footer>
 
 
-  <!-- ===================================================================== -->
+
   <!-- 底部 JS 文件：完全照搬老师的 contact.html，保证表单验证 + 彩带特效正常 -->
-  <!-- ===================================================================== -->
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>
   <script src="js/script.js"></script>
