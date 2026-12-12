@@ -71,3 +71,80 @@ const tips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
 tips.forEach(function (tip) {
   new bootstrap.Tooltip(tip);
 });
+
+
+
+/*///////////////////////////*/
+/*TOP SELLER SCRIPT*/
+const slider = document.getElementById("sellerSlider");
+const track = slider.querySelector(".seller-track");
+
+// 複製原本的四張 Card
+const originalCards = Array.from(track.children);
+
+originalCards.forEach(function(card) {
+    const clone = card.cloneNode(true);
+    track.appendChild(clone);
+});
+
+// 計算原本四張 Card 的總距離
+const loopPoint = track.children[originalCards.length].offsetLeft;
+
+let autoSpeed = 0.6;
+let isDragging = false;
+let isHovering = false;
+let startX = 0;
+let scrollStart = 0;
+
+// 自動滑動
+function autoSlide() {
+
+    if (!isDragging && !isHovering) {
+        slider.scrollLeft += autoSpeed;
+
+        // 到達複製 Card 的起點時，無縫接回第一組
+        if (slider.scrollLeft >= loopPoint) {
+            slider.scrollLeft -= loopPoint;
+        }
+    }
+
+    requestAnimationFrame(autoSlide);
+}
+
+autoSlide();
+
+// Mouse 移進 Slider 時暫停
+slider.addEventListener("mouseenter", function() {
+    isHovering = true;
+});
+
+// Mouse 離開 Slider 時繼續
+slider.addEventListener("mouseleave", function() {
+    isHovering = false;
+});
+
+// 開始拖曳
+slider.addEventListener("pointerdown", function(e) {
+    isDragging = true;
+    startX = e.clientX;
+    scrollStart = slider.scrollLeft;
+
+    slider.setPointerCapture(e.pointerId);
+});
+
+// 左右拖曳
+slider.addEventListener("pointermove", function(e) {
+    if (!isDragging) return;
+
+    const distance = e.clientX - startX;
+    slider.scrollLeft = scrollStart - distance;
+});
+
+// 放開滑鼠
+slider.addEventListener("pointerup", function() {
+    isDragging = false;
+});
+
+slider.addEventListener("pointercancel", function() {
+    isDragging = false;
+});
