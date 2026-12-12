@@ -548,6 +548,10 @@ h1, h2, .section-title {
 
 
 
+
+
+
+
 /* About Us */
 
 .why-section {
@@ -555,7 +559,7 @@ h1, h2, .section-title {
     max-width: none;
     padding: 45px 0 60px;
     margin: 0;
-    background-color: #ffffff !important;
+    background-color: #ffffff ;
     overflow: visible;
 }
 
@@ -764,15 +768,15 @@ h1, h2, .section-title {
 /* About Us Background */
 
 body.about-page {
-    background-color: #ffffff !important;
+    background-color: #ffffff ;
 }
 
 body.about-page .why-section {
-    background-color: #ffffff !important;
+    background-color: #ffffff ;
 }
 
 body.about-page main {
-    background-color: #ffffff !important;
+    background-color: #ffffff ;
 
 }
 }
