@@ -76,75 +76,99 @@ tips.forEach(function (tip) {
 
 /*///////////////////////////*/
 /*TOP SELLER SCRIPT*/
+
 const slider = document.getElementById("sellerSlider");
-const track = slider.querySelector(".seller-track");
 
-// 複製原本的四張 Card
-const originalCards = Array.from(track.children);
+if (slider) {
 
-originalCards.forEach(function(card) {
-    const clone = card.cloneNode(true);
-    track.appendChild(clone);
-});
+    const track = slider.querySelector(".seller-track");
 
-// 計算原本四張 Card 的總距離
-const loopPoint = track.children[originalCards.length].offsetLeft;
+    if (track) {
 
-let autoSpeed = 0.6;
-let isDragging = false;
-let isHovering = false;
-let startX = 0;
-let scrollStart = 0;
+        // 複製原本所有 Card
+        const originalCards = Array.from(track.children);
 
-// 自動滑動
-function autoSlide() {
+        originalCards.forEach(function(card) {
+            const clone = card.cloneNode(true);
+            track.appendChild(clone);
+        });
 
-    if (!isDragging && !isHovering) {
-        slider.scrollLeft += autoSpeed;
+        // 計算第一組 Card 的總寬度
+        const loopPoint =
+            track.children[originalCards.length].offsetLeft -
+            track.children[0].offsetLeft;
 
-        // 到達複製 Card 的起點時，無縫接回第一組
-        if (slider.scrollLeft >= loopPoint) {
-            slider.scrollLeft -= loopPoint;
+        let autoSpeed = 0.6;
+        let isDragging = false;
+        let isHovering = false;
+        let startX = 0;
+        let scrollStart = 0;
+
+        // 自動無限循環
+        function autoSlide() {
+
+            if (!isDragging && !isHovering) {
+
+                slider.scrollLeft += autoSpeed;
+
+                if (slider.scrollLeft >= loopPoint) {
+                    slider.scrollLeft -= loopPoint;
+                }
+            }
+
+            requestAnimationFrame(autoSlide);
         }
+
+        autoSlide();
+
+        // 滑鼠移入暫停
+        slider.addEventListener("mouseenter", function() {
+            isHovering = true;
+        });
+
+        // 滑鼠移出繼續
+        slider.addEventListener("mouseleave", function() {
+            isHovering = false;
+        });
+
+        // 開始拖曳
+        slider.addEventListener("pointerdown", function(e) {
+            isDragging = true;
+            startX = e.clientX;
+            scrollStart = slider.scrollLeft;
+
+            slider.setPointerCapture(e.pointerId);
+        });
+
+        // 左右拖曳
+        slider.addEventListener("pointermove", function(e) {
+
+            if (!isDragging) return;
+
+            const distance = e.clientX - startX;
+
+            slider.scrollLeft = scrollStart - distance;
+
+            // 拖曳時也維持循環
+            if (slider.scrollLeft >= loopPoint) {
+                slider.scrollLeft -= loopPoint;
+                scrollStart -= loopPoint;
+            }
+
+            if (slider.scrollLeft <= 0) {
+                slider.scrollLeft += loopPoint;
+                scrollStart += loopPoint;
+            }
+        });
+
+        // 結束拖曳
+        slider.addEventListener("pointerup", function() {
+            isDragging = false;
+        });
+
+        slider.addEventListener("pointercancel", function() {
+            isDragging = false;
+        });
+
     }
-
-    requestAnimationFrame(autoSlide);
 }
-
-autoSlide();
-
-// Mouse 移進 Slider 時暫停
-slider.addEventListener("mouseenter", function() {
-    isHovering = true;
-});
-
-// Mouse 離開 Slider 時繼續
-slider.addEventListener("mouseleave", function() {
-    isHovering = false;
-});
-
-// 開始拖曳
-slider.addEventListener("pointerdown", function(e) {
-    isDragging = true;
-    startX = e.clientX;
-    scrollStart = slider.scrollLeft;
-
-    slider.setPointerCapture(e.pointerId);
-});
-
-// 左右拖曳
-slider.addEventListener("pointermove", function(e) {
-    if (!isDragging) return;
-
-    const distance = e.clientX - startX;
-    slider.scrollLeft = scrollStart - distance;
-});
-
-// 放開滑鼠
-slider.addEventListener("pointerup", function() {
-    isDragging = false;
-});
-
-slider.addEventListener("pointercancel", function() {
-    isDragging = false;
-});
