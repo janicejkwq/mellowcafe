@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Mellow | Coffee</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Dancing+Script:wght@400..700&family=Montserrat:ital,wght@0,100..900;1,100..900&display=swap"
+        rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="css/style.css" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg bg-dark sticky-top" data-bs-theme="dark">
+        <div class="container">
+            <a class="navbar-brand fw-bold" href="index.html">
+                <img src="image/homepage image/Logo white 1.png" alt="Mellow Cafe Logo" width="120">
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="mainNav">
+                <!-- links go here in Step C -->
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                    <li class="nav-item">
+                        <a class="nav-link active" aria-current="page" href="index.html">HOME</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">ABOUT US</a>
+                    </li>
+
+                    <li class="nav-item dropdown">
+                        <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown"
+                            aria-expanded="false">MENU</a>
+                        <ul class="dropdown-menu">
+                            <li><a class="dropdown-item" href="menu-coffee.html">COFFEE</a></li>
+                            <li><a class="dropdown-item" href="menu-noncoffee.html">NON-COFFEE</a></li>
+                            <li><a class="dropdown-item" href="menu-dessert.html">DESSERT</a></li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">CONTACT</a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="join.html">JOIN MEMBER</a>
+                    </li>
+
+                </ul>
+
+
+
+
+            </div>
+        </div>
+    </nav>
+
+    <header class="hero-section align-items-center">
+
+        <!-- CAROUSEL: background images -->
+        <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="2000">
+
+            <div class="carousel-inner">
+
+                <div class="carousel-item active">
+                    <img src="image/menuimage/Menu_Herosection_1.jpeg" class="d-block w-100" alt="Coffee and croissant">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="image/menuimage/Menu_Herosection_2.jpeg" class="d-block w-100" alt="A cup of coffee">
+                </div>
+
+                <div class="carousel-item">
+                    <img src="image/menuimage/Menu_Herosection_3.jpeg" class="d-block w-100" alt="Cosy cafe interior">
+                </div>
+
+            </div>
+
+            <!-- Carousel Indicators -->
+            <div class="carousel-indicators">
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active"
+                    aria-current="true" aria-label="Slide 1"></button>
+
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+
+                <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+            </div>
+
+        </div>
+
+        <!-- Hero Content -->
+        <div class="container hero-content py-5">
+            <div class="row">
+                <div class="col-12 col-lg-7 text-start">
+
+                    <h1 class="hero-title mb-3">
+                        Menu
+                    </h1>
+
+                    <p class="hero-text">
+                        Your Space, Your Moment
+                    </p>
+
+                    <p class="hero-description mb-4">
+                        A welcoming space to escape the rush and enjoy
+                        a little moment for yourself
+                    </p>
+
+
+
+                </div>
+            </div>
+        </div>
+
+    </header>
+
+    <main class="container my-5">
+
+        <h1 class="menu-section-title">
+            Dessert
+        </h1>
+
+        <div class="d-flex justify-content-center flex-wrap gap-3 my-4" role="tablist">
+            <button type="button" class="btn menu-category-btn active" data-bs-toggle="tab"
+                data-bs-target="#tabCakes">Cakes</button>
+            <button type="button" class="btn menu-category-btn" data-bs-toggle="tab"
+                data-bs-target="#tabPastries">Pastries</button>
+            <button type="button" class="btn menu-category-btn" data-bs-toggle="tab" data-bs-target="#tabIceCream">Ice
+                Cream</button>
+        </div>
+
+
+
+<div class="tab-content">
+    <div class="tab-pane fade show active" id="tabCakes">
+        <div class="row g-4 mt-2">
+
+            <!-- Tiramisu -->
+            <div class="col-12 col-md-4">
+                <img src="image/menuimage/Menu_Tiramisu.png" alt="Tiramisu" class="img-fluid w-100 rounded-4"
+                    role="button" data-bs-toggle="modal" data-bs-target="#modalTiramisu">
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div class="fw-bold">Tiramisu </div>
+                    <span class="fw-bold">RM17</span>
+                </div>
+
+                <hr class="my-2">
+
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <p class="small text-muted mb-0">
+                        Espresso-soaked sponge with Cream and Cocoa powder
+                    </p>
+                    <button type="button" class="btn p-0 border-0" data-bs-toggle="modal"
+                        data-bs-target="#modalTiramisu">
+                        <img src="image/menuimage/Menubutton_1.svg" alt="Details" width="22">
+                    </button>
+                </div>
+            </div>
+
+            <!--Chocolate Noir -->
+            <div class="col-12 col-md-4">
+                <img src="image/menuimage/Menu_Chocolatenoir.png" alt="Classic Croissant"
+                    class="img-fluid w-100 rounded-4" role="button" data-bs-toggle="modal"
+                    data-bs-target="#modalChocolateNoir">
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div class="fw-bold">Chocolate Noir</div>
+                    <span class="fw-bold">RM18</span>
+                </div>
+
+                <hr class="my-2">
+
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <p class="small text-muted mb-0">
+                        Dark chocolate sponge with Rich chocolate ganache
+                    </p>
+                    <button type="button" class="btn p-0 border-0" data-bs-toggle="modal"
+                        data-bs-target="#modalChocolateNoir">
+                        <img src="image/menuimage/Menubutton_1.svg" alt="Details" width="22">
+                    </button>
+                </div>
+            </div>
+
+            <!-- Matcha Balck Sesame -->
+            <div class="col-12 col-md-4">
+                <img src="image/menuimage/Menu_Matchabalcksesame.png" alt="Original Scone"
+                    class="img-fluid w-100 rounded-4" role="button" data-bs-toggle="modal"
+                    data-bs-target="#modalMatchaBlackSesame">
+
+                <div class="d-flex justify-content-between align-items-center mt-3">
+                    <div class="fw-bold">Matcha Black Sesame </div>
+                    <span class="fw-bold">RM18</span>
+                </div>
+
+                <hr class="my-2">
+
+                <div class="d-flex justify-content-between align-items-start gap-2">
+                    <p class="small text-muted mb-0">
+                        Matcha sponge with Creamy sesame
+                    </p>
+                    <button type="button" class="btn p-0 border-0" data-bs-toggle="modal"
+                        data-bs-target="#modalMatchaBlackSesame">
+                        <img src="image/menuimage/Menubutton_1.svg" alt="Details" width="22">
+                    </button>
+                </div>
+            </div>
+
+        </div>
+        </div>
+</div>
+</div>
+        <!--Tiramisu Modal-->
+        <div class="modal fade" id="modalTiramisu" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content bg-transparent border-0">
+                    <div class="modal-body p-0 position-relative">
+
+                        <img src="image/menuimage/Menu_Tiramisu_modal.svg" alt="TiramisuDetails"
+                            class="img-fluid w-100 rounded-4">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Chocolate Noir Modal-->
+        <div class="modal fade" id="modalChocolateNoir" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content bg-transparent border-0">
+                    <div class="modal-body p-0 position-relative">
+
+                        <img src="image/menuimage/Menu_Chocolatenoir_modal.svg" alt="ChocolateNoirDetails"
+                            class="img-fluid w-100 rounded-4">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!--Matcha Black Sesame Modal-->
+        <div class="modal fade" id="modalMatchaBlackSesame" tabindex="-1" aria-hidden="true">
+            <div class="modal-dialog modal-dialog-centered modal-xl">
+                <div class="modal-content bg-transparent border-0">
+                    <div class="modal-body p-0 position-relative">
+
+                        <img src="image/menuimage/Menu_Matchablacksesame_modal.svg" alt="MatchaBlackSesameDetails"
+                            class="img-fluid w-100 rounded-4">
+
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <footer class="bg-dark text-white py-4">
+        <div class="container text-center">
+            <small>&copy; 2026 Mellow Cafe</small>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/script.js"></script>
+</body>
+
+</html>
