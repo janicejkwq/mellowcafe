@@ -484,7 +484,162 @@ transition: none;
 }
 
 
+/* MEMBER BANNER SECTION */
 
+.member-banner {
+    width: 100%;
+    height: 650px;
+    position: relative;
+    overflow: hidden;
+
+    /* Background Image */
+    background-image: url("../image/homepage image/collect\ points.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    /* Content Position */
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    text-align: left;
+}
+
+
+/* Text Content */
+
+.member-banner-content {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    padding-bottom: 70px;
+    text-align: left;
+}
+
+.member-banner-content h2 {
+    font-family: var(--font-heading);
+    font-size: 50px;
+    font-weight: 400;
+    color: #000000;
+    margin-bottom: 20px;
+}
+
+.member-banner-content p {
+    font-family: var(--font-body);
+    font-size: 20px;
+    color: #000000;
+    margin-bottom: 30px;
+}
+
+/* Button */
+
+.btn-member-banner {
+    background-color: var(--brand-orange);
+    color: #000000;
+    border: 1px solid var(--brand-orange);
+    border-radius: 40px;
+}
+
+.btn-member-banner:hover {
+    background-color: var(--brand-espresso);
+    color: #ffffff;
+    border-color: var(--brand-espresso);
+}
+
+/* Mobile */
+
+@media (max-width: 576px) {
+
+    .member-banner {
+        height: 500px;
+    }
+
+    .member-banner-content h2 {
+        font-size: 32px;
+    }
+
+    .member-banner-content p {
+        font-size: 16px;
+    }
+
+}
+
+
+/* Image Background Text Card */
+
+.image-text-card {
+    width: 90%;
+    max-width: 1200px;
+
+    aspect-ratio: 2.5 / 1;
+
+    margin: 50px auto;
+
+    background-image: url("../image/homepage image/Rectangle\ 95.png");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    border-radius: 25px;
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* Text Position */
+
+.image-text-content {
+    position: absolute;
+
+    top: 50%;
+    left: 28%;
+
+    transform: translate(-50%, -50%);
+
+    text-align: center;
+}
+
+
+/* First Line */
+
+.card-small {
+    font-family: var(--font-body);
+    font-size: clamp(15px, 4vw, 40px);
+    letter-spacing: 3px;
+    color: rgb(0, 0, 0);
+
+    margin-bottom: 10px;
+}
+
+
+/* Second Line */
+
+.card-heading {
+    font-family: var(--font-heading);
+    font-size: clamp(15px, 4vw, 50px);
+    color: rgb(0, 0, 0);
+
+    margin-bottom: 12px;
+}
+
+
+/* Third Line */
+
+.card-description {
+    font-family: var(--font-body);
+    font-size: clamp(10px, 1.5vw, 25px);
+    color: rgb(0, 0, 0);
+
+    margin: 0;
+}
+
+
+
+
+
+
+/*//////////////*/
 /* CONTACT US */
 
 /* Footer Logo */
