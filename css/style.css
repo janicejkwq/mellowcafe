@@ -33,7 +33,6 @@ color: var(--test-colour);
 --bs-light-rgb: 246, 243, 236;
 --bs-tertiary-bg-rgb: 255, 255, 255;
 }
-
 /*NAVIGATION BAR SETTING */
 
 .mellow-navbar {
@@ -159,40 +158,32 @@ nav {
     object-fit: cover;
 }
 
-/* Mobile */
+
+
+/* MOBILE HERO NAVBAR SPACING */
+
 @media (max-width: 576px) {
 
     .hero-section {
         height: 750px;
         min-height: 750px;
-        align-items: flex-start;
+        align-items: flex-end !important;
     }
 
-    .hero-section .carousel,
-    .hero-section .carousel-inner,
-    .hero-section .carousel-item {
-        height: 100%;
+    .hero-section .container.hero-content {
+        padding-top: 0 !important;
+        padding-bottom: 35px !important;
+        transform: none !important;
+        margin-top: 0;
     }
 
-    .hero-section .carousel-item img {
+    .hero-section .hero-content .row {
         width: 100%;
-        height: 100%;
-        object-fit: cover;
     }
 
-    .hero-section .container {
-        padding-bottom: 0;
-    }
+}
 
-.hero-content {
-    padding-top: 50px;
-    padding-bottom: 30px;
-    transform: translateY(-30px);
-}
-    .hero-section .carousel-indicators {
-        margin-bottom: 20px;
-    }
-}
+
 
 /* Dark Overlay */
 
@@ -226,27 +217,6 @@ nav {
     margin-bottom: 20px;
 }
 
-.menu-section-title {
-    text-align: center;
-    padding-bottom: 20px; 
-    margin-bottom: 30px;  
-    border-bottom: 1px solid var(--brand-espresso);
-}
-
-/* Mobile */
-@media (max-width: 576px) {
-    .hero-section {
-        min-height: 550px;
-    }
-
-    .hero-section .carousel-item img {
-        height: 550px;
-    }
-
-    .hero-content {
-        padding-bottom: 90px;
-    }
-}
 
 /* HERO BUTTONS */
 
@@ -264,21 +234,6 @@ nav {
     border-radius: 40px;
 }
 
-/* Menu Buttons*/
-
-.menu-category-btn {
-    background-color: var(--brand-orange);
-    color: var(--brand-cream);
-    font-family: var(--font-body);
-    font-weight: 600;
-    border: 1px solid var(--brand-orange);
-    border-radius: 40px;
-    padding: 8px 28px;
-    transition: all 0.3s ease;
-}
-
-
-
 /* BUTTON HOVER */
 
 .btn-hero-primary:hover {
@@ -292,14 +247,6 @@ nav {
     color: white;
     border-color: var(--brand-espresso);
 }
-
-.menu-category-btn:hover,
-.menu-category-btn.active {
-    background-color: var(--brand-espresso);
-    color: var(--brand-cream);
-    border-color: var(--brand-espresso);
-}
-
 
 /* HERO TEXT COLOURS */
 
@@ -369,11 +316,12 @@ nav {
     justify-content: center;
     align-items: flex-start;
     text-align: left;
-    color: white;
+    color: #ffffff;
     padding: 20px;
 }
 .video-content h1 {
     font-family: var(--font-heading);
+    color: #ffffff;
     font-size: 55px;
 }
 
@@ -383,126 +331,126 @@ nav {
 }
 
 
-/* 以下是 CONTACT US 专属样式（直接沿用上面朋友 :root 里的颜色和字体变量） */
-/* ===================================================================== */
 
-/* 1. 字体设置（用回上面 :root 的 --font-heading 和 --font-special） */
-.section-title {
-  font-family: var(--font-heading);
-  color: var(--brand-black);
-}
 
-/* Footer 左上角的艺术字 Logo（Dancing Script 40px） */
+/* CONTACT US */
+
+/* Footer Logo */
 .footer-brand {
-  font-family: var(--font-special);
-  font-size: 2.5rem; /* 40px */
-  line-height: 1.2;
+    font-family: var(--font-special);
+    font-size: 2.5rem;
+    line-height: 1.2;
 }
 
-/* 2. 区域背景色工具类（直接对应上面 :root 的颜色变量） */
+/* Background Colours */
 .bg-white {
-  background-color: var(--brand-cream);       /* 纯白 #FFFFFF */
+    background-color: var(--brand-cream);
 }
 
 .bg-cream {
-  background-color: var(--brand-light-cream); /* 暖米色 #F6F3EC */
+    background-color: var(--brand-light-cream);
 }
 
 .bg-beige {
-  background-color: var(--brand-orange);      /* 浅粉米色 #E2CAC0 */
+    background-color: var(--brand-orange);
 }
 
 .bg-rose {
-  background-color: var(--brand-espresso);    /* 干枯玫瑰色 #A5827E */
+    background-color: var(--brand-espresso);
 }
 
-/* 3. CONTACT INFO 卡片样式（Soft Beige 背景 + 16px 圆角） */
+/* Contact Info Cards */
 .card-beige {
-  background-color: var(--brand-orange);
-  color: var(--brand-black);
-  border-radius: 16px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: var(--brand-orange);
+    color: var(--brand-black);
+    border-radius: var(--brand-radius);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
 }
 
-/* 鼠标移上去时轻微浮起（照搬老师第 10 步的 hover 效果） */
 .card-beige:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* 4. MAP 地图图片样式（鼠标移上去有浮起阴影） */
+
+/* Map */
 .map-link img {
-  border-radius: 16px;
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-radius: var(--brand-radius);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+
 }
 
 .map-link:hover img {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
+    transform: translateY(-3px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* 5. RESERVATION 订位表单样式（胶囊型输入框 + Book Now 按钮） */
-/* 单行输入框：白底、大圆角胶囊形状、无边框 */
+
+/* Reservation Inputs */
 .reservation-input {
-  background-color: var(--brand-cream);
-  border: none;
-  border-radius: 50px;
-  padding: 12px 20px;
-  color: var(--brand-black);
+    background-color: var(--brand-cream);
+    border: none;
+    border-radius: 50px;
+    padding: 12px 20px;
+    color: var(--brand-black);
+
 }
 
-/* 多行 Remarks 输入框：白底、圆角方形 */
 .reservation-textarea {
-  background-color: var(--brand-cream);
-  border: none;
-  border-radius: 20px;
-  padding: 14px 20px;
-  color: var(--brand-black);
+    background-color: var(--brand-cream);
+    border: none;
+    border-radius: 20px;
+    padding: 14px 20px;
+    color: var(--brand-black);
 }
 
-/* Book Now 按钮：白底黑字胶囊按钮 */
+/* Book Now Button */
 .btn-book {
-  background-color: var(--brand-cream);
-  color: var(--brand-black);
-  border: none;
-  border-radius: 50px;
-  font-weight: 600;
-  transition: background-color 0.3s ease, color 0.3s ease;
+    background-color: var(--brand-cream);
+    color: var(--brand-black);
+    border: none;
+    border-radius: 50px;
+    font-weight: 600;
+    transition: background-color 0.3s ease, color 0.3s ease;
+
 }
 
-/* 鼠标移到 Book Now 上时变成 Dusty Rose 颜色 */
 .btn-book:hover {
-  background-color: var(--brand-espresso);
-  color: var(--brand-cream);
+
+    background-color: var(--brand-espresso);
+    color: var(--brand-cream);
 }
 
-/* 6. FAQ 手风琴样式（照搬老师第 9 步，透明底 + 黑色细横线） */
+/* FAQ Accordion */
+
 .accordion {
-  --bs-accordion-bg: transparent;
-  --bs-accordion-active-bg: transparent;
-  --bs-accordion-color: var(--brand-black);
-  --bs-accordion-active-color: var(--brand-black);
-  --bs-accordion-border-color: var(--brand-black);
-  --bs-accordion-btn-focus-box-shadow: none;
+    --bs-accordion-bg: transparent;
+    --bs-accordion-active-bg: transparent;
+    --bs-accordion-color: var(--brand-black);
+    --bs-accordion-active-color: var(--brand-black);
+    --bs-accordion-border-color: var(--brand-black);
+    --bs-accordion-btn-focus-box-shadow: none;
 }
 
 .accordion-item {
-  border-left: none;
-  border-right: none;
-  border-top: none;
-  border-bottom: 1px solid var(--brand-black);
-  border-radius: 0;
+    border-left: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: 1px solid var(--brand-black);
+    border-radius: 0;
 }
 
 .accordion-button {
-  font-weight: 600;
-  padding-left: 0;
-  padding-right: 0;
+    font-weight: 600;
+    padding-left: 0;
+    padding-right: 0;
 }
 
 .accordion-body {
-  padding-left: 0;
-  padding-right: 0;
+
+    padding-left: 0;
+
 }
 
 
@@ -513,7 +461,7 @@ nav {
     max-width: none;
     padding: 45px 0 60px;
     margin: 0;
-    background-color: #ffffff !important;
+    background-color: var(--brand-cream) !important;
     overflow: visible;
 }
 
@@ -538,7 +486,7 @@ nav {
 
 .barista-card {
     text-align: center;
-    background: #f6f3ec;
+    background: var(--brand-light-cream);
     border-radius: 100px;
     overflow: hidden;
     position: relative;
@@ -568,7 +516,7 @@ nav {
     height: 100%;
     left: 0;
     bottom: 0;
-    background-color: #e8d0c8;
+    background-color: var(--brand-orange);
     border-radius: 100px 100px 0 0;
     z-index: 0;
 }
@@ -596,7 +544,7 @@ nav {
 .barista-info {
     position: relative;
     z-index: 2;
-    background-color: #f6f3ec;
+    background-color: var(--brand-light-cream);
     padding: 28px 14px 22px;
     min-height: 150px;
     box-sizing: border-box;
@@ -609,7 +557,7 @@ nav {
     width: 85%;
     padding-bottom: 6px;
     margin: 0 auto 7px;
-    border-bottom: 1px solid #777;
+    border-bottom: 1px solid var(--brand-espresso);
 }
 
 .barista-role {
@@ -722,14 +670,16 @@ nav {
 /* About Us Background */
 
 body.about-page {
-    background-color: #ffffff !important;
+    background-color: var(--brand-cream) !important;
 }
 
 body.about-page .why-section {
-    background-color: #ffffff !important;
+    background-color: var(--brand-cream) !important;
 }
 
 body.about-page main {
-    background-color: #ffffff !important;
-
+    background-color: var(--brand-cream) !important;
 }
+
+
+
