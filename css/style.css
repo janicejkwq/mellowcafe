@@ -1034,232 +1034,257 @@ transition: none;
 }
 
 
+
+
+
+
+
 /* About Us */
 
-.why-section {
-    width: 100%;
-    max-width: none;
-    padding: 45px 0 60px;
-    margin: 0;
-    background-color: var(--brand-cream) !important;
-    overflow: visible;
+body.about-page {
+    background-color: #ffffff;
 }
 
-.why-section h2 {
-    font-family: var(--font-heading);
-    font-size: 38px;
-    margin-bottom: 50px;
-}
-
-/* Barista Card Layout */
-
-.barista-track {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 30px;
+.about-page .why-section {
     width: 100%;
-    max-width: 1360px;
-    margin: 0 auto;
-    padding: 15px 5px;
+    max-width: 1320px;
+    margin: 0 auto !important;
+    padding: 45px 12px 60px;
+    background-color: #ffffff;
     box-sizing: border-box;
 }
 
-.barista-card {
+/* About Us Title */
+
+.about-page .why-section h2 {
+    font-family: var(--font-heading);
+    font-size: 38px;
+    font-weight: 400;
     text-align: center;
-    background: var(--brand-light-cream);
-    border-radius: 100px;
-    overflow: hidden;
+    margin-bottom: 45px;
+}
+
+/* Barista Cards */
+
+.about-page .barista-track {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 15px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 30px 0 10px;
+    box-sizing: border-box;
+}
+
+.about-page .barista-card {
     position: relative;
+    width: 74%;
+    margin: 0 auto;
+    background-color: transparent;
+    border-radius: 0 0 65px 65px;
+    overflow: visible;
+    text-align: center;
+    box-sizing: border-box;
     transition: transform 0.35s ease;
+}
+
+/* Barista Card Background */
+
+.about-page .barista-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 65%;
+    bottom: 0;
+    background-color: #F6F3EC;
+    border-radius: 0 0 80px 80px;
+    z-index: 0;
 }
 
 /* Barista Photo */
 
-.barista-photo {
+.about-page .barista-photo {
     position: relative;
+    z-index: 1;
     width: 100%;
-    height: 450px;
+    height: 380px;
     display: flex;
     align-items: flex-end;
     justify-content: center;
-    overflow: hidden;
-    background: transparent;
-    isolation: isolate;
+    overflow: visible;
 }
 
-/* Pink Background */
-
-.barista-photo::before {
-    content: "";
-    position: absolute;
-    width: 100%;
-    height: 100%;
-    left: 0;
-    bottom: 0;
-    background-color: var(--brand-orange);
-    border-radius: 100px 100px 0 0;
-    z-index: 0;
+.about-page .barista-photo::before {
+    display: none;
 }
 
-.barista-photo::after {
-    content: none;
-}
-
-/* Barista Image */
-
-.barista-photo img {
+.about-page .barista-photo img {
     position: relative;
-    z-index: 1;
+    z-index: 2;
     height: 100%;
     width: auto;
-    max-width: 100%;
-    max-height: 100%;
+    max-width: none;
     object-fit: contain;
     object-position: center bottom;
     display: block;
 }
 
-/* Barista Info */
+/* Barista Information */
 
-.barista-info {
+.about-page .barista-info {
     position: relative;
-    z-index: 2;
-    background-color: var(--brand-light-cream);
-    padding: 28px 14px 22px;
-    min-height: 150px;
+    z-index: 1;
+    width: 100%;
+    background-color: transparent;
+    border-radius: 0 0 65px 65px;
+    padding: 10px 10px 16px;
+    margin: 0;
+    min-height: unset;
     box-sizing: border-box;
 }
 
-.barista-info h3 {
+/* Barista Name */
+
+.about-page .barista-info h3 {
     font-family: var(--font-heading);
     font-size: 26px;
-    font-weight: bold;
+    font-weight: 400;
     width: 85%;
+    margin: 0 auto 6px;
     padding-bottom: 6px;
-    margin: 0 auto 7px;
-    border-bottom: 1px solid var(--brand-espresso);
+    border-bottom: 1px solid #777;
 }
 
-.barista-role {
+/* Barista Position */
+
+.about-page .barista-role {
     font-family: var(--font-body);
-    font-size: 13px;
-    margin-bottom: 4px;
+    font-size: 15px;
+    font-weight: 400;
+    margin-bottom: 2px;
 }
 
-.barista-experience {
+/* Working Experience */
+
+.about-page .barista-experience {
     font-family: var(--font-body);
-    font-size: 13px;
-    font-weight: bold;
+    font-size: 14px;
+    font-weight: 700;
     margin-bottom: 0;
 }
 
 /* Desktop Hover */
 
-@media (min-width: 1000px) {
+@media (min-width: 992px) and
+(hover: hover) and (pointer: fine) {
 
-    .barista-card:hover {
+    .about-page .barista-card:hover {
         transform: scale(1.04);
-        z-index: 2;
+        z-index: 3;
     }
-
 }
 
-/* Tablet Version */
+/* Tablet */
 
-@media (min-width: 576px) and (max-width: 991px) {
+@media (min-width: 577px) and (max-width: 991px) {
 
-    .barista-track {
+    .about-page .why-section {
+        padding: 40px 20px 50px;
+    }
+
+    .about-page .why-section h2 {
+        font-size: 36px;
+        margin-bottom: 35px;
+    }
+
+    .about-page .barista-track {
         display: flex;
+        gap: 28px;
         overflow-x: auto;
-        gap: 30px;
+        overflow-y: visible;
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
-        padding: 15px 15px 25px;
+        -webkit-overflow-scrolling: touch;
+        padding: 30px 0 20px;
     }
 
-    .barista-card {
+    .about-page .barista-card {
         flex: 0 0 220px;
-        scroll-snap-align: center;
+        width: 220px;
+        scroll-snap-align: start;
     }
 
-    .barista-photo {
+    .about-page .barista-photo {
         height: 260px;
     }
 
-    .barista-card,
-    .barista-photo::before {
-        border-radius: 65px 65px 0 0;
+    .about-page .barista-info {
+        padding: 10px 12px 18px;
     }
 
-    .barista-track::-webkit-scrollbar {
-        height: 5px;
+    .about-page .barista-info h3 {
+        font-size: 22px;
     }
 
+    .about-page .barista-role,
+    .about-page .barista-experience {
+        font-size: 14px;
+    }
+
+    .about-page .barista-track::-webkit-scrollbar {
+        height: 4px;
+    }
 }
 
-/* Phone Version */
+/* Mobile */
 
-@media (max-width: 575px) {
+@media (max-width: 576px) {
 
-    .why-section {
-        padding: 35px 0 45px;
+    .about-page .why-section {
+        padding: 35px 12px 45px;
     }
 
-    .why-section h2 {
+    .about-page .why-section h2 {
         font-size: 30px;
         margin-bottom: 30px;
     }
 
-    .barista-track {
+    .about-page .barista-track {
         display: flex;
-        overflow-x: auto;
         gap: 20px;
+        overflow-x: auto;
+        overflow-y: visible;
         scroll-snap-type: x mandatory;
         scroll-behavior: smooth;
-        padding: 10px 12px 25px;
+        -webkit-overflow-scrolling: touch;
+        padding: 25px 0 20px;
     }
 
-    .barista-card {
+    .about-page .barista-card {
         flex: 0 0 185px;
-        scroll-snap-align: center;
+        width: 185px;
+        scroll-snap-align: start;
     }
 
-    .barista-photo {
+    .about-page .barista-photo {
         height: 220px;
     }
 
-    .barista-card {
-        border-radius: 55px;
+    .about-page .barista-info {
+        padding: 8px 10px 16px;
     }
 
-    .barista-photo::before {
-        border-radius: 55px 55px 0 0;
+    .about-page .barista-info h3 {
+        font-size: 20px;
     }
 
-    .barista-info {
-        padding: 8px 12px 18px;
-        min-height: 105px;
+    .about-page .barista-role,
+    .about-page .barista-experience {
+        font-size: 13px;
     }
 
-    .barista-track::-webkit-scrollbar {
-        height: 4px;
+    .about-page .barista-track::-webkit-scrollbar {
+        height: 3px;
     }
-
 }
-
-/* About Us Background */
-
-body.about-page {
-    background-color: var(--brand-cream) !important;
-}
-
-body.about-page .why-section {
-    background-color: var(--brand-cream) !important;
-}
-
-body.about-page main {
-    background-color: var(--brand-cream) !important;
-}
-
-
-
