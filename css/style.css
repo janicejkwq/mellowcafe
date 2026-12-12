@@ -383,79 +383,44 @@ nav {
 }
 
 
-
-
+/* 以下是 CONTACT US 专属样式（直接沿用上面朋友 :root 里的颜色和字体变量） */
 /* ===================================================================== */
-/* 1. MY BRAND: Mellow Cafe 的配色与字体（完全对照你的 Style Guide）      */
-/* ===================================================================== */
-:root {
-  --brand-rose: #A5827E;     /* Dusty Rose：Footer 背景、深色点缀 */
-  --brand-beige: #E2CAC0;    /* Soft Beige：Contact Info 卡片、Reservation 大框 */
-  --brand-cream: #F6F3EC;    /* Warm Cream：Map 区域背景、FAQ 区域背景 */
-  --brand-white: #FFFFFF;    /* White：纯白背景、表单输入框 */
-  --brand-black: #000000;    /* Black：标题与正文文字 */
 
-  --font-heading: "Abril Fatface", Georgia, serif;
-  --font-script: "Dancing Script", cursive;
-  --font-body: "Montserrat", Arial, sans-serif;
-
-  --brand-radius: 16px;      /* 圆角大小 */
-}
-
-/* ===================================================================== */
-/* 2. BOOTSTRAP 基础设置（照搬老师第 2 步的写法）                        */
-/* ===================================================================== */
-:root {
-  --bs-body-bg: var(--brand-white);
-  --bs-body-color: var(--brand-black);
-  --bs-body-font-family: var(--font-body);
-  --bs-body-font-size: 1rem;
-  --bs-body-line-height: 1.6;
-  --bs-heading-color: var(--brand-black);
-  --bs-border-radius: var(--brand-radius);
-}
-
-/* ===================================================================== */
-/* 3. 字体设置（照搬老师第 3 步的写法）                                  */
-/* ===================================================================== */
-h1, h2, .section-title {
+/* 1. 字体设置（用回上面 :root 的 --font-heading 和 --font-special） */
+.section-title {
   font-family: var(--font-heading);
   color: var(--brand-black);
 }
 
-/* Footer 左上角的艺术字 Logo（Style Guide: Dancing Script 40px） */
+/* Footer 左上角的艺术字 Logo（Dancing Script 40px） */
 .footer-brand {
-  font-family: var(--font-script);
+  font-family: var(--font-special);
   font-size: 2.5rem; /* 40px */
   line-height: 1.2;
 }
 
-/* ===================================================================== */
-/* 4. 区域背景色工具类（对应你的 4 个主色）                              */
-/* ===================================================================== */
+/* 2. 区域背景色工具类（直接对应上面 :root 的颜色变量） */
 .bg-white {
-  background-color: var(--brand-white);
+  background-color: var(--brand-cream);       /* 纯白 #FFFFFF */
 }
 
 .bg-cream {
-  background-color: var(--brand-cream);
+  background-color: var(--brand-light-cream); /* 暖米色 #F6F3EC */
 }
 
 .bg-beige {
-  background-color: var(--brand-beige);
+  background-color: var(--brand-orange);      /* 浅粉米色 #E2CAC0 */
 }
 
 .bg-rose {
-  background-color: var(--brand-rose);
+  background-color: var(--brand-espresso);    /* 干枯玫瑰色 #A5827E */
 }
 
-/* ===================================================================== */
-/* 5. CONTACT INFO 卡片样式（Soft Beige 背景 + 圆角）                    */
-/* ===================================================================== */
+/* 3. CONTACT INFO 卡片样式（Soft Beige 背景 + 16px 圆角） */
 .card-beige {
-  background-color: var(--brand-beige);
+  background-color: var(--brand-orange);
   color: var(--brand-black);
-  border-radius: var(--brand-radius);
+  border-radius: 16px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -465,11 +430,9 @@ h1, h2, .section-title {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
 }
 
-/* ===================================================================== */
-/* 6. MAP 地图图片样式（鼠标移上去有提示效果）                           */
-/* ===================================================================== */
+/* 4. MAP 地图图片样式（鼠标移上去有浮起阴影） */
 .map-link img {
-  border-radius: var(--brand-radius);
+  border-radius: 16px;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -478,12 +441,10 @@ h1, h2, .section-title {
   box-shadow: 0 10px 20px rgba(0, 0, 0, 0.12);
 }
 
-/* ===================================================================== */
-/* 7. RESERVATION 订位表单样式（胶囊型输入框 + Book Now 按钮）           */
-/* ===================================================================== */
+/* 5. RESERVATION 订位表单样式（胶囊型输入框 + Book Now 按钮） */
 /* 单行输入框：白底、大圆角胶囊形状、无边框 */
 .reservation-input {
-  background-color: var(--brand-white);
+  background-color: var(--brand-cream);
   border: none;
   border-radius: 50px;
   padding: 12px 20px;
@@ -492,16 +453,16 @@ h1, h2, .section-title {
 
 /* 多行 Remarks 输入框：白底、圆角方形 */
 .reservation-textarea {
-  background-color: var(--brand-white);
+  background-color: var(--brand-cream);
   border: none;
   border-radius: 20px;
   padding: 14px 20px;
   color: var(--brand-black);
 }
 
-/* Book Now 按钮：白底黑字胶囊按钮（和 Style Guide 一模一样） */
+/* Book Now 按钮：白底黑字胶囊按钮 */
 .btn-book {
-  background-color: var(--brand-white);
+  background-color: var(--brand-cream);
   color: var(--brand-black);
   border: none;
   border-radius: 50px;
@@ -511,13 +472,11 @@ h1, h2, .section-title {
 
 /* 鼠标移到 Book Now 上时变成 Dusty Rose 颜色 */
 .btn-book:hover {
-  background-color: var(--brand-rose);
-  color: var(--brand-white);
+  background-color: var(--brand-espresso);
+  color: var(--brand-cream);
 }
 
-/* ===================================================================== */
-/* 8. FAQ 手风琴样式（照搬老师第 9 步，改成透明底 + 黑色细横线）         */
-/* ===================================================================== */
+/* 6. FAQ 手风琴样式（照搬老师第 9 步，透明底 + 黑色细横线） */
 .accordion {
   --bs-accordion-bg: transparent;
   --bs-accordion-active-bg: transparent;
@@ -544,8 +503,7 @@ h1, h2, .section-title {
 .accordion-body {
   padding-left: 0;
   padding-right: 0;
-
-
+}
 
 
 /* About Us */
@@ -774,5 +732,4 @@ body.about-page .why-section {
 body.about-page main {
     background-color: #ffffff !important;
 
-}
 }

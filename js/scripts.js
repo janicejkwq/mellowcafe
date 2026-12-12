@@ -1,28 +1,51 @@
-// 老师原本 js/script.js 里的代码（不用改，直接保留在 js/script.js 里）：
+// =====================================================================
+// 1. RESERVATION 订位表单验证 + 成功提示 + 彩带烟花（完全照搬老师 script.js）
+// =====================================================================
+// 抓到 HTML 里的表单 <form id="contact-form"> 和绿色成功提示框 <div id="form-thanks">
 const form = document.querySelector("#contact-form");
 const thanks = document.querySelector("#form-thanks");
 
+// 如果当前网页有这个表单，才执行里面的代码（这样其他页面共用同一个 script.js 也不会报错）
 if (form) {
+  // 当用户点击 "Book Now"（submit 提交表单）时触发
   form.addEventListener("submit", function (event) {
-    event.preventDefault(); // 阻止网页刷新
+    // 阻止浏览器默认刷新页面（不然提示框和彩带一闪就没了）
+    event.preventDefault();
 
+    // form.checkValidity() 会自动检查 HTML 里所有写了 required 的格子有没有填对
     if (form.checkValidity()) {
-      // 1. 如果用户填好了必填栏，就显示绿色的成功提示框
+      // 【情况 A：全部必填资料都填好了】
+      // 1. 删掉 d-none，让绿色的 "Thank you! Your reservation..." 成功提示框显示出来
       thanks.classList.remove("d-none");
+
+      // 2. 清空表单里刚刚填的文字，并移除红色错误边框
       form.reset();
       form.classList.remove("was-validated");
 
-      // 2. 喷出庆祝彩带（canvas-confetti）
+      // 3. 喷出庆祝彩带烟花（调用 HTML 底部引入的 canvas-confetti 库）
       confetti({
-        particleCount: 120,
-        spread: 70,
-        origin: { y: 0.7 },
-        disableForReducedMotion: true
+        particleCount: 120,           // 彩带数量（想多一点可以改 150）
+        spread: 70,                   // 散开角度
+        origin: { y: 0.7 },           // 从屏幕偏下方 70% 的高度往上喷
+        disableForReducedMotion: true // 尊重系统“减少动画”设置（老师原本的设定）
       });
+
     } else {
-      // 3. 如果用户漏填了必填栏，就显示红色提示字
+      // 【情况 B：有资料没填，或 Email 格式不对】
+      // 1. 确保绿色成功提示框保持隐藏
       thanks.classList.add("d-none");
+
+      // 2. 加上 Bootstrap 的 was-validated 类，HTML 里写的红字（invalid-feedback）就会自动跳出来
       form.classList.add("was-validated");
     }
   });
 }
+
+// =====================================================================
+// 2. TOOLTIPS 鼠标悬停小提示（完全照搬老师 script.js）
+// =====================================================================
+// 开启地图图片和 Book Now 按钮上的 data-bs-toggle="tooltip" 黑色小气泡提示
+const tips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+tips.forEach(function (tip) {
+  new bootstrap.Tooltip(tip);
+});
