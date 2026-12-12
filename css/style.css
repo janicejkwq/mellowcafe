@@ -5,30 +5,61 @@
 h1 {
 color: var(--test-colour);
 }
-body {
-border-top: 12px solid
-}
+
 
 /* 1. MY BRAND: the values from my style tile */
 :root {
---brand-espresso: #A5827E; /* navbar, footer, headings */
---brand-cream: #ffffff; /* page background */
---brand-light-cream: #F6F3EC; /* body text */
+--brand-espresso: rgb(165, 130, 126); /* navbar, footer, headings */
+--brand-cream: rgb(255, 255, 255); /* page background */
+--brand-light-cream: rgb(246, 243, 236); /* body text */
 --brand-orange: #E2CAC0; /* buttons */
+--brand-black: #000000; 
 --font-heading: "Abril Fatface", Georgia, serif;
 --font-body: "Montserrat", Arial, sans-serif;
 --font-special: "Dancing Script", cursive;
 --brand-radius: 8px; /* rounded corners */
 }
 
+/* 2. BOOTSTRAP: use my brand */
+:root {
+--bs-body-bg: var(--brand-light-cream);
+--bs-body-color: #000;
+--bs-body-font-family: var(--font-body);
+--bs-body-font-size: 1rem;
+--bs-body-line-height: 1.6;
+--bs-heading-color: #000000;
+--bs-border-radius: var(--brand-radius);
+--bs-dark-rgb: 165, 130, 126;
+--bs-light-rgb: 246, 243, 236;
+--bs-tertiary-bg-rgb: 255, 255, 255;
+}
+
+/*NAVIGATION BAR SETTING */
+
+.mellow-navbar {
+    background-color: #A5827E;
+}
 
 
-/* FONT SETTINGS */
+.navbar-nav {
+    gap: 25px;
+}
+
+/* 4. DARK PARTS (the navbar): the Menu dropdown too */
+[data-bs-theme="dark"] {
+--bs-body-bg: var(--brand-espresso);
+}
+/* Dropdown Hover */
+.dropdown-menu .dropdown-item:hover {
+    background-color: var(--brand-orange);
+    color: var(--brand-black);
+}
+
 
 /* Main Heading */
 .hero-title {
     font-family: var(--font-heading);
-    font-size: 60px;
+    font-size: 64px;
     font-weight: 400;
 }
 
@@ -49,7 +80,7 @@ border-top: 12px solid
 /* Section Headings */
 h2 {
     font-family: var(--font-heading);
-    font-size: 32px;
+    font-size: 50px;
     font-weight: 400;
 }
 
@@ -74,20 +105,31 @@ h3 {
 /* HERO SECTION */
 
 .hero-section {
-    min-height: 650px;
+    height: 650px;
     position: relative;
     overflow: hidden;
     display: flex;
     align-items: flex-end;
+    margin-top: 0;
 }
-
 /* Carousel Background */
+
 .hero-section .carousel {
     position: absolute;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
+}
+
+nav {
+    position: relative;
+    z-index: 10;
+}
+
+.hero-section {
+    position: relative;
+    z-index: 1;
 }
 
 .hero-section .carousel-inner,
@@ -97,11 +139,47 @@ h3 {
 
 .hero-section .carousel-item img {
     width: 100%;
-    height: 650px;
+    height: 100%;
     object-fit: cover;
 }
 
+/* Mobile */
+@media (max-width: 576px) {
+
+    .hero-section {
+        height: 750px;
+        min-height: 750px;
+        align-items: flex-start;
+    }
+
+    .hero-section .carousel,
+    .hero-section .carousel-inner,
+    .hero-section .carousel-item {
+        height: 100%;
+    }
+
+    .hero-section .carousel-item img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+    }
+
+    .hero-section .container {
+        padding-bottom: 0;
+    }
+
+.hero-content {
+    padding-top: 50px;
+    padding-bottom: 30px;
+    transform: translateY(-30px);
+}
+    .hero-section .carousel-indicators {
+        margin-bottom: 20px;
+    }
+}
+
 /* Dark Overlay */
+
 .hero-section .carousel-item {
     position: relative;
 }
@@ -117,6 +195,7 @@ h3 {
 }
 
 /* Hero Text */
+
 .hero-content {
     position: relative;
     z-index: 2;
@@ -125,25 +204,12 @@ h3 {
 }
 
 /* Carousel Indicators */
+
 .hero-section .carousel-indicators {
     z-index: 3;
     margin-bottom: 20px;
 }
 
-/* Mobile */
-@media (max-width: 576px) {
-    .hero-section {
-        min-height: 550px;
-    }
-
-    .hero-section .carousel-item img {
-        height: 550px;
-    }
-
-    .hero-content {
-        padding-bottom: 90px;
-    }
-}
 
 /* HERO BUTTONS */
 
@@ -187,7 +253,73 @@ h3 {
 
 .hero-description {
     color: var(--brand-cream);
+}
 
+
+.video-section {
+    width: 100%;
+    height: 100vh;
+    min-height: 450px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+/* VIDEO SECTION */
+
+.video-section {
+    width: 100%;
+    height: 100vh;
+    min-height: 450px;
+    position: relative;
+    overflow: hidden;
+    margin-top: 60px;
+    margin-bottom: 60px;
+}
+
+/* Video */
+
+.video-section video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+/* Overlay */
+
+.video-overlay {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+}
+
+/* Text */
+
+.video-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    text-align: left;
+    color: white;
+    padding: 20px;
+}
+.video-content h1 {
+    font-family: var(--font-heading);
+    font-size: 55px;
+}
+
+.video-content p {
+    font-family: var(--font-body);
+    font-size: 20px;
 }
 
 
