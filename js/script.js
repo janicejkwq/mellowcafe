@@ -393,3 +393,28 @@ if (spaceSection) {
     updateSpaceCarousel();
 
 }
+
+// =====================================================================
+// 3. DESSERT PAGE TAB 自动切换（让 Footer 的 Pastries / Ice Cream 链接直接打开对应分页）
+// =====================================================================
+function openDessertTab() {
+  // 1. 抓取当前网址最后面的 #名字（例如 "#tabPastries" 或 "#tabIceCream"）
+  const hash = window.location.hash;
+
+  // 2. 如果网址后面有带 #名字，才继续执行
+  if (hash) {
+    // 3. 在网页里找拥有对应 data-bs-target 的按钮（例如 data-bs-target="#tabPastries"）
+    const tabButton = document.querySelector('[data-bs-target="' + hash + '"]');
+
+    // 4. 如果有找到这个按钮，就调用 Bootstrap 内置的 Tab 功能把它切换出来
+    if (tabButton) {
+      new bootstrap.Tab(tabButton).show();
+    }
+  }
+}
+
+// 情况 A：用户从别的页面（例如 contact.html）点链接跳过来时，网页一加载就自动切换
+openDessertTab();
+
+// 情况 B：如果用户人已经在 menu-dessert.html 里面，往下滑点 Footer 链接时，也立刻切换
+window.addEventListener("hashchange", openDessertTab);
