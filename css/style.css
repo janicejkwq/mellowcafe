@@ -1086,7 +1086,14 @@ transition: none;
 
 
 
-/* About Us */
+
+
+
+
+
+
+
+/* ABOUT US PAGE */
 
 body.about-page {
     background-color: #ffffff;
@@ -1094,11 +1101,17 @@ body.about-page {
 
 .about-page .why-section {
     width: 100%;
-    max-width: 1320px;
+    max-width: 1140px;
     margin: 0 auto !important;
     padding: 45px 12px 60px;
     background-color: #ffffff;
     box-sizing: border-box;
+}
+
+@media (min-width: 1400px) {
+    .about-page .why-section {
+        max-width: 1320px;
+    }
 }
 
 /* About Us Title */
@@ -1111,12 +1124,12 @@ body.about-page {
     margin-bottom: 45px;
 }
 
-/* Barista Cards */
+/* BARISTA CARDS */
 
 .about-page .barista-track {
     display: grid;
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 15px;
+    gap: 20px;
     width: 100%;
     margin: 0 auto;
     padding: 30px 0 10px;
@@ -1125,7 +1138,7 @@ body.about-page {
 
 .about-page .barista-card {
     position: relative;
-    width: 74%;
+    width: 88%; /* 从 74% 放宽到 88%，和上方粉色背景宽度一致 */
     margin: 0 auto;
     background-color: transparent;
     border-radius: 0 0 65px 65px;
@@ -1133,6 +1146,30 @@ body.about-page {
     text-align: center;
     box-sizing: border-box;
     transition: transform 0.35s ease;
+}
+
+/* Barista Photo */
+
+.about-page .barista-photo {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    height: 340px; /* 从 380px 微调到 340px，避免图片横向溢出卡片 */
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    overflow: visible;
+}
+
+/* 大屏幕 (>= 1400px) 保持原本的 74% 和 380px */
+@media (min-width: 1400px) {
+    .about-page .barista-card {
+        width: 74%;
+    }
+
+    .about-page .barista-photo {
+        height: 380px;
+    }
 }
 
 /* Barista Card Background */
@@ -1223,20 +1260,16 @@ body.about-page {
 
 /* Desktop Hover */
 
-@media (min-width: 992px) and
-(hover: hover) and (pointer: fine) {
-
+@media (min-width: 992px) and (hover: hover) and (pointer: fine) {
     .about-page .barista-card:hover {
         transform: scale(1.1);
         z-index: 3;
     }
-
 }
 
-/* Tablet */
+/* Barista Tablet */
 
 @media (min-width: 577px) and (max-width: 991px) {
-
     .about-page .why-section {
         padding: 40px 20px 50px;
     }
@@ -1273,6 +1306,7 @@ body.about-page {
 
     .about-page .barista-info h3 {
         font-size: 22px;
+        width: 65%;
     }
 
     .about-page .barista-role,
@@ -1284,22 +1318,16 @@ body.about-page {
         height: 4px;
     }
 
-
     .about-page .barista-card::before {
         width: 72%;
         left: 14%;
         right: auto;
     }
-    .about-page .barista-info h3 {
-        width: 65%;
-    }
-
 }
 
-/* Mobile */
+/* Barista Mobile */
 
 @media (max-width: 576px) {
-
     .about-page .why-section {
         padding: 35px 12px 45px;
     }
@@ -1336,6 +1364,7 @@ body.about-page {
 
     .about-page .barista-info h3 {
         font-size: 20px;
+        width: 65%;
     }
 
     .about-page .barista-role,
@@ -1347,50 +1376,65 @@ body.about-page {
         height: 3px;
     }
 
-        .about-page .barista-card::before {
+    .about-page .barista-card::before {
         width: 72%;
         left: 14%;
         right: auto;
     }
-    .about-page .barista-info h3 {
-        width: 65%;
-    }
 }
 
 
-/* BRAND STORY - Scoped CSS */
+/* BRAND STORY */
 
 .about-page .brand-story {
-    background: #F6F3EC;
-    padding: 60px 7%;
+    width: 100%;
+    margin-top: 60px;
+    padding: 65px 0;
+    background-color: #F6F3EC;
     box-sizing: border-box;
+}
+
+.about-page .brand-story-inner {
+    width: 100%;
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 12px;
+    box-sizing: border-box;
+}
+
+@media (min-width: 1400px) {
+    .about-page .brand-story-inner {
+        max-width: 1320px;
+    }
 }
 
 .about-page .brand-story h2 {
     text-align: center;
     font-family: var(--font-heading);
     font-size: 38px;
-    margin-bottom: 45px;
+    font-weight: 400;
+    margin: 0 0 45px;
 }
 
-/* Desktop Layout */
+/* Desktop (1280px) */
 
 .about-page .brand-story-track {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 40px;
+    gap: 36px;
 }
 
 .about-page .brand-story-item {
+    width: 100%;
     min-width: 0;
     text-align: center;
 }
 
 .about-page .brand-story-image {
     width: 100%;
-    aspect-ratio: 1.5 / 1;
+    height: 285px;
     overflow: hidden;
-    border-radius: 12px;
+    border-radius: 14px;
 }
 
 .about-page .brand-story-image img {
@@ -1403,7 +1447,7 @@ body.about-page {
 /* Timeline */
 
 .about-page .brand-story-timeline {
-    height: 50px;
+    height: 54px;
     position: relative;
     display: flex;
     align-items: center;
@@ -1432,190 +1476,130 @@ body.about-page {
 /* Year Card */
 
 .about-page .brand-story-card {
-    background: #fff;
-    border-radius: 12px;
-    padding: 22px 18px;
-    min-height: 110px;
+    background: #ffffff;
+    border-radius: 14px;
+    width: 100%;
+    height: 145px;
+    padding: 20px 22px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
     box-sizing: border-box;
 }
 
 .about-page .brand-story-card h3 {
     font-family: var(--font-heading);
-    font-size: 18px;
-    margin: 0 0 16px;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0 0 10px;
+    text-align: center;
 }
 
 .about-page .brand-story-card p {
     font-family: var(--font-body);
-    font-size: 13px;
-    line-height: 1.5;
+    font-size: 13.5px;
+    line-height: 1.55;
     margin: 0;
     text-align: left;
+    color: #000000;
 }
 
-
-/* Tablet + Phone: Vertical Timeline */
+/* Tablet (768px) */
 
 @media (max-width: 991px) {
-
     .about-page .brand-story {
-        padding: 40px 8%;
+        margin-top: 50px;
+        padding: 55px 0;
+    }
+
+    .about-page .brand-story-inner {
+        max-width: 720px;
+        padding: 0 12px;
+    }
+
+    .about-page .brand-story h2 {
+        font-size: 36px;
+        margin-bottom: 40px;
     }
 
     .about-page .brand-story-track {
         grid-template-columns: 1fr;
-        gap: 45px;
+        gap: 50px;
     }
 
     .about-page .brand-story-item {
         width: 100%;
+        max-width: 480px;
+        margin: 0 auto;
     }
 
     .about-page .brand-story-image {
-        width: 100%;
-        aspect-ratio: 1.5 / 1;
-    }
-
-    .about-page .brand-story-timeline {
-        height: 45px;
+        height: 390px;
     }
 
     .about-page .brand-story-card {
-        min-height: 110px;
-        padding: 22px 20px;
+        height: 195px;
+        padding: 24px 30px;
+    }
+
+    .about-page .brand-story-card h3 {
+        font-size: 22px;
+        margin-bottom: 12px;
+    }
+
+    .about-page .brand-story-card p {
+        font-size: 15px;
     }
 }
 
-
-/* Phone */
+/* Phone (375px) */
 
 @media (max-width: 576px) {
-
     .about-page .brand-story {
-        padding: 35px 15%;
+        margin-top: 40px;
+        padding: 40px 0;
+    }
+
+    .about-page .brand-story-inner {
+        max-width: 100%;
+        padding: 0 12px;
     }
 
     .about-page .brand-story h2 {
         font-size: 30px;
-        margin-bottom: 35px;
+        margin-bottom: 30px;
     }
 
     .about-page .brand-story-track {
         gap: 40px;
     }
 
+    .about-page .brand-story-item {
+        max-width: 300px;
+    }
+
+    .about-page .brand-story-image {
+        height: 250px;
+    }
+
     .about-page .brand-story-card {
-        padding: 20px 16px;
+        height: 130px;
+        padding: 16px 18px;
     }
 
     .about-page .brand-story-card h3 {
-        font-size: 16px;
+        font-size: 18px;
+        margin-bottom: 8px;
     }
 
     .about-page .brand-story-card p {
-        font-size: 11px;
+        font-size: 12px;
+        line-height: 1.45;
     }
 }
 
 
-
-
-
-
-
-/* BRAND STORY - Full Width Background */
-
-.about-page .brand-story {
-    width: 100%;
-    max-width: none;
-    margin-top: 0px; /* 与 Our Barista 留白 */
-    padding: 60px 0;
-    background-color: #F6F3EC;
-    box-sizing: border-box;
-}
-
-/* Content aligns with navigation container */
-.about-page .brand-story-inner {
-    width: 100%;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 24px;
-    box-sizing: border-box;
-}
-
-/* Tablet */
-@media (max-width: 991px) {
-    .about-page .brand-story {
-        margin-top: 50px;
-        padding: 45px 0;
-    }
-
-    .about-page .brand-story-inner {
-        padding: 0 30px;
-    }
-}
-
-/* Phone */
-@media (max-width: 576px) {
-    .about-page .brand-story {
-        margin-top: 40px;
-        padding: 35px 0;
-    }
-
-    .about-page .brand-story-inner {
-        padding: 0 20px;
-    }
-}
-
-
-/* BRAND STORY - Full Width Background */
-
-.about-page .brand-story {
-    width: 100%;
-    max-width: none;
-    margin-top: 80px; /* 与 Our Barista 留白 */
-    padding: 60px 0;
-    background-color: #F6F3EC;
-    box-sizing: border-box;
-}
-
-/* Content aligns with navigation container */
-.about-page .brand-story-inner {
-    width: 100%;
-    max-width: 1320px;
-    margin: 0 auto;
-    padding: 0 24px;
-    box-sizing: border-box;
-}
-
-/* Tablet */
-@media (max-width: 991px) {
-    .about-page .brand-story {
-        margin-top: 50px;
-        padding: 45px 0;
-    }
-
-    .about-page .brand-story-inner {
-        padding: 0 30px;
-    }
-}
-
-/* Phone */
-@media (max-width: 576px) {
-    .about-page .brand-story {
-        margin-top: 40px;
-        padding: 35px 0;
-    }
-
-    .about-page .brand-story-inner {
-        padding: 0 20px;
-    }
-}
-
-
-/* =====================================
-   OUR SPACE - INFINITE IMAGE CAROUSEL
-===================================== */
+/* OUR SPACE */
 
 .our-space-section {
     width: 100%;
@@ -1631,25 +1615,36 @@ body.about-page {
     font-weight: 400;
     text-align: center;
     color: #000;
-    margin: 0 0 55px;
+    margin: 0 0 45px;
 }
 
 /* Carousel */
+
 .our-space-carousel {
     position: relative;
     width: 100%;
-    height: 390px;
+    max-width: 1140px;
+    margin: 0 auto;
+    height: 490px;
     display: flex;
     align-items: center;
     justify-content: center;
     overflow: hidden;
 }
 
+@media (min-width: 1400px) {
+    .our-space-carousel {
+        max-width: 1320px;
+    }
+}
+
 /* Track */
+
 .our-space-track {
     position: relative;
     width: 100%;
     height: 100%;
+    perspective: 1100px;
     touch-action: pan-y;
     cursor: grab;
 }
@@ -1659,32 +1654,30 @@ body.about-page {
 }
 
 /* Slides */
+
 .space-slide {
     position: absolute;
     top: 50%;
     left: 50%;
-
-    width: clamp(180px, 20vw, 250px);
-    height: 345px;
-
-    border-radius: 13px;
+    width: 260px;
+    height: 440px;
+    border-radius: 16px;
     overflow: hidden;
-
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.18);
     transform:
         translate(calc(-50% + var(--space-x, 0px)), -50%)
-        scale(var(--space-scale, 1));
-
+        scale(var(--space-scale, 1))
+        rotateY(var(--space-rotate, 0deg));
     opacity: var(--space-opacity, 0);
     z-index: var(--space-z, 1);
-
     transition:
         transform 0.65s cubic-bezier(.22, .61, .36, 1),
         opacity 0.65s ease;
-
     pointer-events: none;
 }
 
-/* Inner 2.5D container */
+/* Inner 2.5D Container */
+
 .space-slide-inner {
     position: relative;
     width: 100%;
@@ -1695,6 +1688,7 @@ body.about-page {
 }
 
 /* Images */
+
 .space-slide-inner > img {
     width: 100%;
     height: 100%;
@@ -1703,28 +1697,26 @@ body.about-page {
 }
 
 /* Overlay */
+
 .space-overlay {
     position: absolute;
     inset: 0;
-
     display: flex;
     align-items: flex-end;
-
-    padding: 18px 12px 22px;
-
+    padding: 22px 16px 26px;
     background: linear-gradient(
         to top,
-        rgba(0, 0, 0, 0.68) 0%,
-        rgba(0, 0, 0, 0.12) 48%,
+        rgba(0, 0, 0, 0.72) 0%,
+        rgba(0, 0, 0, 0.15) 48%,
         transparent 75%
     );
-
     opacity: 0;
     transition: opacity 0.4s ease;
     transform-style: preserve-3d;
 }
 
 /* Active Image */
+
 .space-slide.is-active {
     opacity: 1;
     pointer-events: auto;
@@ -1735,6 +1727,7 @@ body.about-page {
 }
 
 /* Text */
+
 .space-text {
     width: 100%;
     color: #ffffff;
@@ -1753,7 +1746,6 @@ body.about-page {
         opacity: 0;
         transform: translate3d(0, 35px, 35px);
     }
-
     100% {
         opacity: 1;
         transform: translate3d(0, 0, 35px);
@@ -1761,19 +1753,21 @@ body.about-page {
 }
 
 /* Heading */
+
 .space-text h3 {
     font-family: var(--font-heading);
-    font-size: 17px;
+    font-size: 19px;
     font-weight: 400;
     line-height: 1.25;
-    margin: 0 0 7px;
+    margin: 0 0 8px;
     color: #ffffff;
 }
 
 /* Description */
+
 .space-text p {
     font-family: var(--font-body);
-    font-size: 12px;
+    font-size: 12.5px;
     line-height: 1.5;
     font-weight: 400;
     margin: 0;
@@ -1781,29 +1775,23 @@ body.about-page {
 }
 
 /* Navigation Arrows */
+
 .space-arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
-
     width: 42px;
     height: 42px;
-
     border: 1px solid rgba(130, 100, 90, 0.5);
     border-radius: 50%;
-
     background: rgba(255, 255, 255, 0.9);
     color: #9C7E77;
-
     font-size: 20px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     cursor: pointer;
-    z-index: 10;
-
+    z-index: 15;
     transition: all 0.3s ease;
 }
 
@@ -1822,15 +1810,16 @@ body.about-page {
 }
 
 /* Desktop 2.5D */
+
 @media (min-width: 992px) and (hover: hover) and (pointer: fine) {
     .space-slide.is-active .space-slide-inner {
         will-change: transform;
     }
 }
 
-/* Tablet */
-@media (max-width: 991px) {
+/* Our Space Tablet */
 
+@media (max-width: 991px) {
     .our-space-section {
         padding: 50px 0 65px;
     }
@@ -1841,12 +1830,13 @@ body.about-page {
     }
 
     .our-space-carousel {
-        height: 340px;
+        max-width: 720px;
+        height: 410px;
     }
 
     .space-slide {
-        width: clamp(165px, 25vw, 210px);
-        height: 290px;
+        width: 215px;
+        height: 365px;
     }
 
     .space-arrow {
@@ -1868,9 +1858,9 @@ body.about-page {
     }
 }
 
-/* Mobile */
-@media (max-width: 576px) {
+/* Our Space Mobile */
 
+@media (max-width: 576px) {
     .our-space-section {
         padding: 40px 0 50px;
     }
@@ -1881,13 +1871,14 @@ body.about-page {
     }
 
     .our-space-carousel {
-        height: 310px;
+        max-width: 100%;
+        height: 350px;
     }
 
     .space-slide {
-        width: 175px;
-        height: 260px;
-        border-radius: 12px;
+        width: 185px;
+        height: 310px;
+        border-radius: 13px;
     }
 
     .space-text h3 {
@@ -1895,11 +1886,11 @@ body.about-page {
     }
 
     .space-text p {
-        font-size: 10px;
+        font-size: 10.5px;
     }
 
     .space-overlay {
-        padding: 15px 10px 18px;
+        padding: 16px 12px 20px;
     }
 
     .space-arrow {
@@ -1909,17 +1900,17 @@ body.about-page {
     }
 
     .space-prev {
-        left: 5px;
+        left: 8px;
     }
 
     .space-next {
-        right: 5px;
+        right: 8px;
     }
 }
 
 /* Reduced Motion */
-@media (prefers-reduced-motion: reduce) {
 
+@media (prefers-reduced-motion: reduce) {
     .space-slide,
     .space-overlay,
     .space-arrow {
@@ -1931,45 +1922,4 @@ body.about-page {
         opacity: 1;
         transform: translate3d(0, 0, 0);
     }
-}
-
-/*Menu drink*/
-CSS
-.drink-card-box {
-  position: relative;
-}
-
-.drink-photo-slot {
-  position: absolute;
-  top:7.0%;
-  left: 8.9%;
-  width: 22.4%;
-  height: 67.8%;
-  border-radius: 46px;
-  overflow: hidden;
-}
-
-.drink-photo-slot img {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-@keyframes drinkFade {
-  0%, 40% {
-    opacity: 0;
-  }
-  50%, 90% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-.drink-photo-slot .fade-photo {
-  animation: drinkFade 6s ease-in-out infinite;
 }

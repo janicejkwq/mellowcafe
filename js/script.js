@@ -1,4 +1,3 @@
-
 // LOADING SCREEN: count to 100, then fade out (first, so nothing below can stop it)
 const loader = document.querySelector(".loader");
 if (loader) {
@@ -174,226 +173,6 @@ if (slider) {
 }
 
 
-/* =====================================
-   OUR SPACE - INFINITE CAROUSEL
-===================================== */
-
-const spaceSection = document.querySelector("#ourSpaceCarousel");
-
-if (spaceSection) {
-
-    const track = spaceSection.querySelector(".our-space-track");
-
-    const slides = Array.from(
-        spaceSection.querySelectorAll(".space-slide")
-    );
-
-    const prevButton = spaceSection.querySelector(".space-prev");
-    const nextButton = spaceSection.querySelector(".space-next");
-
-    const total = slides.length;
-
-    let currentIndex = 0;
-    let startX = 0;
-    let endX = 0;
-    let isDragging = false;
-
-    /* MOTION SETTINGS */
-    const spaceReducedMotion = window.matchMedia(
-        "(prefers-reduced-motion: reduce)"
-    ).matches;
-
-    const spaceDesktop = window.matchMedia(
-        "(hover: hover) and (pointer: fine) and (min-width: 992px)"
-    ).matches;
-
-    /* CAROUSEL POSITION */
-    function updateSpaceCarousel() {
-
-        const width = track.clientWidth;
-
-        const step = width <= 576
-            ? Math.max(100, Math.min(width * 0.29, 120))
-            : Math.max(105, Math.min(width * 0.22, 230));
-
-        slides.forEach((slide, index) => {
-
-            let offset =
-                ((index - currentIndex + 2 + total) % total) - 2;
-
-            let distance = Math.abs(offset);
-
-            let scale =
-                distance === 0 ? 1 :
-                distance === 1 ? 0.88 : 0.76;
-
-            let opacity =
-                distance === 0 ? 1 :
-                distance === 1 ? 0.92 : 0.78;
-
-            slide.style.setProperty(
-                "--space-x",
-                `${offset * step}px`
-            );
-
-            slide.style.setProperty(
-                "--space-scale",
-                scale
-            );
-
-            slide.style.setProperty(
-                "--space-opacity",
-                opacity
-            );
-
-            slide.style.setProperty(
-                "--space-z",
-                10 - distance
-            );
-
-            slide.classList.remove("is-active");
-
-            slide.setAttribute(
-                "aria-hidden",
-                offset === 0 ? "false" : "true"
-            );
-
-        });
-
-        /* REPLAY TEXT ANIMATION */
-        requestAnimationFrame(() => {
-            slides[currentIndex].classList.add("is-active");
-        });
-
-    }
-
-    /* NEXT */
-    function nextSpaceSlide() {
-
-        currentIndex = (currentIndex + 1) % total;
-
-        updateSpaceCarousel();
-
-    }
-
-    /* PREVIOUS */
-    function prevSpaceSlide() {
-
-        currentIndex = (currentIndex - 1 + total) % total;
-
-        updateSpaceCarousel();
-
-    }
-
-    /* ARROW BUTTONS */
-    nextButton.addEventListener("click", nextSpaceSlide);
-
-    prevButton.addEventListener("click", prevSpaceSlide);
-
-
-    /* MOUSE AND TOUCH SWIPE */
-    track.addEventListener("pointerdown", function (event) {
-
-        startX = event.clientX;
-        endX = startX;
-
-        isDragging = true;
-
-        track.classList.add("is-dragging");
-
-        track.setPointerCapture(event.pointerId);
-
-    });
-
-    track.addEventListener("pointermove", function (event) {
-
-        if (!isDragging) return;
-
-        endX = event.clientX;
-
-    });
-
-    function finishSpaceSwipe() {
-
-        if (!isDragging) return;
-
-        const distance = endX - startX;
-
-        if (Math.abs(distance) > 45) {
-
-            if (distance < 0) {
-                nextSpaceSlide();
-            } else {
-                prevSpaceSlide();
-            }
-
-        }
-
-        isDragging = false;
-
-        track.classList.remove("is-dragging");
-
-    }
-
-    track.addEventListener("pointerup", finishSpaceSwipe);
-
-    track.addEventListener("pointercancel", finishSpaceSwipe);
-
-
-    /* KEYBOARD */
-    spaceSection.addEventListener("keydown", function (event) {
-
-        if (event.key === "ArrowRight") {
-            nextSpaceSlide();
-        }
-
-        if (event.key === "ArrowLeft") {
-            prevSpaceSlide();
-        }
-
-    });
-
-
-    /* 2.5D MOUSE TILT EFFECT*/
-
-    const spaceTiltItems = spaceSection.querySelectorAll(
-        ".space-slide-inner"
-    );
-
-    if (
-        spaceDesktop &&
-        !spaceReducedMotion &&
-        typeof VanillaTilt !== "undefined"
-    ) {
-
-        VanillaTilt.init(spaceTiltItems, {
-
-            max: 8,
-            reverse: true,
-            scale: 1.02,
-            speed: 500,
-            glare: true,
-            "max-glare": 0.15,
-            perspective: 1000,
-            gyroscope: false
-
-        });
-
-    }
-
-
-    /* RESPONSIVE */
-    window.addEventListener(
-        "resize",
-        updateSpaceCarousel
-    );
-
-
-    /* INITIALIZE */
-    updateSpaceCarousel();
-
-}
-
 // =====================================================================
 // 3. DESSERT PAGE TAB 自动切换（让 Footer 的 Pastries / Ice Cream 链接直接打开对应分页）
 // =====================================================================
@@ -418,3 +197,152 @@ openDessertTab();
 
 // 情况 B：如果用户人已经在 menu-dessert.html 里面，往下滑点 Footer 链接时，也立刻切换
 window.addEventListener("hashchange", openDessertTab);
+
+
+
+
+
+
+
+
+/*OUR SPACE - INFINITE CAROUSEL*/
+document.addEventListener("DOMContentLoaded", function () {
+    const spaceSection = document.querySelector("#ourSpaceCarousel");
+
+    if (!spaceSection) return;
+
+    const track = spaceSection.querySelector(".our-space-track");
+    const slides = Array.from(spaceSection.querySelectorAll(".space-slide"));
+    const prevButton = spaceSection.querySelector(".space-prev");
+    const nextButton = spaceSection.querySelector(".space-next");
+    const total = slides.length;
+
+    if (!track || total === 0) return;
+
+    let currentIndex = 0;
+    let startX = 0;
+    let endX = 0;
+    let isDragging = false;
+
+    const spaceReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const spaceDesktop = window.matchMedia(
+        "(hover: hover) and (pointer: fine) and (min-width: 992px)"
+    ).matches;
+
+    function updateSpaceCarousel() {
+        const width = track.clientWidth || window.innerWidth;
+
+        const step = width <= 576
+            ? 90
+            : width <= 991
+            ? 145
+            : 195;
+
+        slides.forEach((slide, index) => {
+            let offset = ((index - currentIndex + 2 + total) % total) - 2;
+            let distance = Math.abs(offset);
+
+            let scale =
+                distance === 0 ? 1 :
+                distance === 1 ? 0.86 : 0.74;
+
+            let opacity =
+                distance === 0 ? 1 :
+                distance === 1 ? 0.96 : 0.9;
+
+            let rotate =
+                offset === 0 ? 0 :
+                offset === -1 ? 18 :
+                offset === 1 ? -18 :
+                offset < -1 ? 26 : -26;
+
+            slide.style.setProperty("--space-x", `${offset * step}px`);
+            slide.style.setProperty("--space-scale", scale);
+            slide.style.setProperty("--space-rotate", `${rotate}deg`);
+            slide.style.setProperty("--space-opacity", opacity);
+            slide.style.setProperty("--space-z", 10 - distance);
+
+            slide.classList.remove("is-active");
+            slide.setAttribute("aria-hidden", offset === 0 ? "false" : "true");
+        });
+
+        requestAnimationFrame(() => {
+            slides[currentIndex].classList.add("is-active");
+        });
+    }
+
+    function nextSpaceSlide() {
+        currentIndex = (currentIndex + 1) % total;
+        updateSpaceCarousel();
+    }
+
+    function prevSpaceSlide() {
+        currentIndex = (currentIndex - 1 + total) % total;
+        updateSpaceCarousel();
+    }
+
+    if (nextButton) nextButton.addEventListener("click", nextSpaceSlide);
+    if (prevButton) prevButton.addEventListener("click", prevSpaceSlide);
+
+    track.addEventListener("pointerdown", function (event) {
+        startX = event.clientX;
+        endX = startX;
+        isDragging = true;
+        track.classList.add("is-dragging");
+        track.setPointerCapture(event.pointerId);
+    });
+
+    track.addEventListener("pointermove", function (event) {
+        if (!isDragging) return;
+        endX = event.clientX;
+    });
+
+    function finishSpaceSwipe() {
+        if (!isDragging) return;
+        const distance = endX - startX;
+
+        if (Math.abs(distance) > 45) {
+            if (distance < 0) {
+                nextSpaceSlide();
+            } else {
+                prevSpaceSlide();
+            }
+        }
+
+        isDragging = false;
+        track.classList.remove("is-dragging");
+    }
+
+    track.addEventListener("pointerup", finishSpaceSwipe);
+    track.addEventListener("pointercancel", finishSpaceSwipe);
+
+    spaceSection.addEventListener("keydown", function (event) {
+        if (event.key === "ArrowRight") nextSpaceSlide();
+        if (event.key === "ArrowLeft") prevSpaceSlide();
+    });
+
+    const spaceTiltItems = spaceSection.querySelectorAll(".space-slide-inner");
+
+    if (
+        spaceDesktop &&
+        !spaceReducedMotion &&
+        typeof VanillaTilt !== "undefined"
+    ) {
+        VanillaTilt.init(spaceTiltItems, {
+            max: 8,
+            reverse: true,
+            scale: 1.02,
+            speed: 500,
+            glare: true,
+            "max-glare": 0.15,
+            perspective: 1000,
+            gyroscope: false
+        });
+    }
+
+    window.addEventListener("resize", updateSpaceCarousel);
+    updateSpaceCarousel();
+});
