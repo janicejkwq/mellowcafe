@@ -40,8 +40,8 @@
                             aria-expanded="false">MENU</a>
                         <ul class="dropdown-menu">
                             <li><a class="dropdown-item" href="menu-coffee.html">COFFEE</a></li>
-                            <li><a class="dropdown-item" href="menu-noncoffee.html">NON-COFFEE</a></li>
-                            <li><a class="dropdown-item text-white " aria-current="page" href="menu-dessert.html">DESSERT</a></li>
+                            <li><a class="dropdown-item text-white " aria-current="page" href="menu-noncoffee.html">NON-COFFEE</a></li>
+                            <li><a class="dropdown-item" href="menu-dessert.html">DESSERT</a></li>
                         </ul>
                     </li>
 
@@ -62,7 +62,7 @@
         </div>
     </nav>
 
-    <header class="hero-section align-items-center">
+    <header class="hero-section">
 
         <!-- CAROUSEL: background images -->
         <div id="heroCarousel" class="carousel slide carousel-fade" data-bs-ride="carousel" data-bs-interval="2000">
@@ -96,9 +96,9 @@
         </div>
 
         <!-- Hero Content -->
-        <div class="container hero-content py-5">
-            <div class="row">
-                <div class="col-12 col-lg-7 text-start">
+       <div class="container hero-content">
+      <div class="row">
+        <div class="col-12 col-lg-7 text-start">
 
                     <h1 class="hero-title mb-3">
                         Menu
@@ -123,28 +123,14 @@
 
     <main class="container my-5">
 
-        <h1 class="menu-section-title">
-            Dessert
+        <h1 class="menu-section-title text-center">
+            Non-Coffee
         </h1>
-
-        <div class="d-flex justify-content-center flex-wrap gap-3 my-4" role="tablist">
-            <button type="button" class="btn menu-category-btn active" data-bs-toggle="tab"
-                data-bs-target="#tabCakes">Cakes</button>
-            <button type="button" class="btn menu-category-btn" data-bs-toggle="tab"
-                data-bs-target="#tabPastries">Pastries</button>
-            <button type="button" class="btn menu-category-btn" data-bs-toggle="tab" data-bs-target="#tabIceCream">Ice
-                Cream</button>
-        </div>
-
-
-
-        <div class="tab-content">
-            <div class="tab-pane fade show active" id="tabCakes">
-                <div class="row g-4 mt-2">
+                <div class="row gx-4 gx-lg-5 mt-5" style="--bs-gutter-y: 85px;">
 
                    <!--  Iced Matcha Latte -->
                     <div class="col-12 col-md-4">
-                        <img src="image/menuimage/Iced Matcha Latte.png" alt="Iced Matcha Latte" class="img-fluid w-100 rounded-4"
+                        <img src="image/menuimage/icedmatcha.svg" alt="Iced Matcha Latte" class="img-fluid w-100 rounded-4"
                             role="button" data-bs-toggle="modal" data-bs-target="#modalMatchaLatte">
 
                         <div class="d-flex justify-content-between align-items-center mt-3">
@@ -167,7 +153,7 @@
                    
                     <!-- Iced Chocolate -->
                     <div class="col-12 col-md-4">
-                        <img src="image/menuimage/Iced Chocolate.png" alt="Iced Chocolate" class="img-fluid w-100 rounded-4"
+                        <img src="image/menuimage/icedchocolate.svg" alt="Iced Chocolate" class="img-fluid w-100 rounded-4"
                             role="button" data-bs-toggle="modal" data-bs-target="#modalChocolate">
 
                         <div class="d-flex justify-content-between align-items-center mt-3">
@@ -190,7 +176,7 @@
                    
                    <!-- Iced Lemon Tea -->
                     <div class="col-12 col-md-4">
-                        <img src="image/menuimage/Iced Lemon Tea.png" alt="Iced Lemon Tea" class="img-fluid w-100 rounded-4"
+                        <img src="image/menuimage/icedlemontea.svg" alt="Iced Lemon Tea" class="img-fluid w-100 rounded-4"
                             role="button" data-bs-toggle="modal" data-bs-target="#modalIcedLemonTea">
 
                         <div class="d-flex justify-content-between align-items-center mt-3">
@@ -213,7 +199,7 @@
                    
                     <!-- Matcha Latte -->
                     <div class="col-12 col-md-4">
-                        <img src="image/menuimage/Matcha Latte.png" alt="Matcha Latte" class="img-fluid w-100 rounded-4"
+                        <img src="image/menuimage/matcha.svg" alt="Matcha Latte" class="img-fluid w-100 rounded-4"
                             role="button" data-bs-toggle="modal" data-bs-target="#modalMatchaLatte">
 
                         <div class="d-flex justify-content-between align-items-center mt-3">
@@ -236,7 +222,7 @@
 
                     <!-- Chocolate -->
                     <div class="col-12 col-md-4">
-                        <img src="image/menuimage/Chocolate.png" alt="Chocolate" class="img-fluid w-100 rounded-4"
+                        <img src="image/menuimage/chocolate.svg" alt="Chocolate" class="img-fluid w-100 rounded-4"
                             role="button" data-bs-toggle="modal" data-bs-target="#modalChocolate">
 
                         <div class="d-flex justify-content-between align-items-center mt-3">
@@ -259,7 +245,7 @@
 
                     <!-- Lychee Iced Tea -->
                     <div class="col-12 col-md-4">
-                        <img src="image/menuimage/Lychee Iced Tea.png" alt="Lychee Iced Tea" class="img-fluid w-100 rounded-4"
+                        <img src="image/menuimage/lycheeicedtea.svg" alt="Lychee Iced Tea" class="img-fluid w-100 rounded-4"
                             role="button" data-bs-toggle="modal" data-bs-target="#modalLycheeIcedTea">
 
                         <div class="d-flex justify-content-between align-items-center mt-3">
@@ -287,8 +273,14 @@
                 <div class="modal-content bg-transparent border-0">
                     <div class="modal-body p-0 position-relative">
 
-                        <img src="image/menuimage/Matcha Latte.svg" alt="matchaLatteDetails"
+                        <img src="image/menuimage/mathca_modal.svg" alt="matchaLatteDetails"
                             class="img-fluid w-100 rounded-4">
+
+                            <div class="drink-photo-slot">
+                        <img src="image/menuimage/matcha.svg" alt="Matcha">
+                        <img src="image/menuimage/icedmatcha.svg" class="fade-photo" alt="Iced Matcha">
+                    </div>
+
 
                     </div>
                 </div>
@@ -301,8 +293,13 @@
                 <div class="modal-content bg-transparent border-0">
                     <div class="modal-body p-0 position-relative">
 
-                        <img src="image/menuimage/Chocolate.svg" alt="ChocolateDetails"
+                        <img src="image/menuimage/chocolate_modal.svg" alt="ChocolateDetails"
                             class="img-fluid w-100 rounded-4">
+
+                    <div class="drink-photo-slot">
+                        <img src="image/menuimage/chocolate.svg" alt="Chocolate">
+                        <img src="image/menuimage/icedchocolate.svg" class="fade-photo" alt="Iced Chocolate">
+                    </div>
 
                     </div>
                 </div>
@@ -315,8 +312,12 @@
                 <div class="modal-content bg-transparent border-0">
                     <div class="modal-body p-0 position-relative">
 
-                        <img src="image/menuimage/Iced Lemon Tea.svg" alt="IcedLemonTeaDetails"
+                        <img src="image/menuimage/icedlemontea_modal.svg" alt="IcedLemonTeaDetails"
                             class="img-fluid w-100 rounded-4">
+
+                           <div class="drink-photo-slot">
+                        <img src="image/menuimage/icedlemontea.svg" alt="IcedLemonTea">
+                    </div>
 
                     </div>
                 </div>
@@ -329,8 +330,12 @@
                 <div class="modal-content bg-transparent border-0">
                     <div class="modal-body p-0 position-relative">
 
-                        <img src="image/menuimage/Lychee Iced Tea.svg" alt="LycheeIcedTeaDetails"
+                        <img src="image/menuimage/lycheeicedtea_modal.svg" alt="LycheeIcedTeaDetails"
                             class="img-fluid w-100 rounded-4">
+                            
+                            <div class="drink-photo-slot">
+                        <img src="image/menuimage/lycheeicedtea.svg" alt="LycheeIcedTea">
+                    </div>
 
                     </div>
                 </div>
@@ -339,11 +344,68 @@
 
     </main>
 
-    <footer class="bg-dark text-white py-4">
-        <div class="container text-center">
-            <small>&copy; 2026 Mellow Cafe</small>
+     <footer class="bg-rose text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- 第 1 栏：Mellow Cafe 艺术字 Logo + 4 个社交媒体图标 -->
+        <div class="col-12 col-lg-4">
+          <p class="footer-brand mb-3">Mellow Cafe</p>
+
+          <!-- 社交媒体图标行：d-flex gap-3 让 4 个图标横向排列 -->
+          <div class="d-flex gap-3">
+            <a href="https://www.facebook.com/login/" target="_blank">
+              <img src="image/Contact us image/icon-facebook.png.png" alt="Facebook" width="30" height="30">
+            </a>
+            <a href="https://www.tiktok.com/login" target="_blank">
+              <img src="image/Contact us image/icon-tiktok.png.png" alt="TikTok" width="30" height="30">
+            </a>
+            <a href="https://web.whatsapp.com/" target="_blank">
+              <img src="image/Contact us image/icon-whatsapp.png.png" alt="WhatsApp" width="30" height="30">
+            </a>
+            <a href="https://www.instagram.com/accounts/login/" target="_blank">
+              <img src="image/Contact us image/icon-instagram.png.png" alt="Instagram" width="30" height="30">
+            </a>
+          </div>
         </div>
-    </footer>
+
+        <!-- 第 2 栏：Quick Links-->
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="h6 fw-bold text-white mb-3">Quick Links</h3>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+            <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Menu</a></li>
+            <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></li>
+            <li class="mb-2"><a href="join.html" class="text-white text-decoration-none">Join Member</a></li>
+
+          </ul>
+        </div>
+
+        <!-- 第 3 栏：Category -->
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="h6 fw-bold text-white mb-3">Category</h3>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Coffee</a></li>
+            <li class="mb-2"><a href="menu-noncoffee.html" class="text-white text-decoration-none">Non-Coffee</a></li>
+            <li class="mb-2"><a href="menu-dessert.html" class="text-white text-decoration-none">Cakes</a></li>
+            <li class="mb-2"><a href="menu-dessert.html" class="text-white text-decoration-none">Pastries</a></li>
+            <li class="mb-2"><a href="menu-dessert.html" class="text-white text-decoration-none">Ice- Cream</a></li>
+          </ul>
+        </div>
+
+        <!-- 第 4 栏：Contact Us（联系资料与营业时间） -->
+        <div class="col-12 col-md-4 col-lg-4">
+          <h3 class="h6 fw-bold text-white mb-3">Contact Us</h3>
+          <p class="small mb-2">Phone: 012-345-6789</p>
+          <p class="small mb-2">Email: mellowcafe@gmail.com</p>
+          <p class="small mb-2">Location: Lot 3.114 & E3.114, Level 3, Pavilion Pavilion, Persiaran Jalil Utama, Bukit
+            Jalil, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</p>
+        </div>
+
+      </div>
+    </div>
+  </footer>
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
     <script src="js/script.js"></script>
