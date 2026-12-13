@@ -1,0 +1,395 @@
+
+// LOADING SCREEN: count to 100, then fade out (first, so nothing below can stop it)
+const loader = document.querySelector(".loader");
+if (loader) {
+const count = loader.querySelector(".loader-count");
+let number = 0;
+let pageReady = false;
+window.addEventListener("load", function () {
+pageReady = true;
+});
+// COUNTER: add 1 every 12 ms; wait at 90 until the page is ready
+const timer = setInterval(function () {
+if (number < 90 || pageReady) {
+number = number + 1;
+count.textContent = number;
+}
+if (number === 100) {
+clearInterval(timer);
+loader.classList.add("done");
+}
+}, 12); 
+}
+
+
+// 老师原本 js/script.js 里的代码（不用改，直接保留在 js/script.js 里）：
+
+const form = document.querySelector("#contact-form");
+const thanks = document.querySelector("#form-thanks");
+
+// 如果当前网页有这个表单，才执行里面的代码（这样其他页面共用同一个 script.js 也不会报错）
+if (form) {
+  // 当用户点击 "Book Now"（submit 提交表单）时触发
+  form.addEventListener("submit", function (event) {
+    // 阻止浏览器默认刷新页面（不然提示框和彩带一闪就没了）
+    event.preventDefault();
+
+    // form.checkValidity() 会自动检查 HTML 里所有写了 required 的格子有没有填对
+    if (form.checkValidity()) {
+      // 【情况 A：全部必填资料都填好了】
+      // 1. 删掉 d-none，让绿色的 "Thank you! Your reservation..." 成功提示框显示出来
+      thanks.classList.remove("d-none");
+
+      // 2. 清空表单里刚刚填的文字，并移除红色错误边框
+      form.reset();
+      form.classList.remove("was-validated");
+
+      // 3. 喷出庆祝彩带烟花（调用 HTML 底部引入的 canvas-confetti 库）
+      confetti({
+        particleCount: 120,           // 彩带数量（想多一点可以改 150）
+        spread: 70,                   // 散开角度
+        origin: { y: 0.7 },           // 从屏幕偏下方 70% 的高度往上喷
+        disableForReducedMotion: true // 尊重系统“减少动画”设置（老师原本的设定）
+      });
+
+    } else {
+      // 【情况 B：有资料没填，或 Email 格式不对】
+      // 1. 确保绿色成功提示框保持隐藏
+      thanks.classList.add("d-none");
+
+      // 2. 加上 Bootstrap 的 was-validated 类，HTML 里写的红字（invalid-feedback）就会自动跳出来
+      form.classList.add("was-validated");
+    }
+  });
+}
+
+// =====================================================================
+// 2. TOOLTIPS 鼠标悬停小提示（完全照搬老师 script.js）
+// =====================================================================
+// 开启地图图片和 Book Now 按钮上的 data-bs-toggle="tooltip" 黑色小气泡提示
+const tips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
+tips.forEach(function (tip) {
+  new bootstrap.Tooltip(tip);
+});
+
+
+
+/*///////////////////////////*/
+/*TOP SELLER SCRIPT*/
+
+const slider = document.getElementById("sellerSlider");
+
+if (slider) {
+
+    const track = slider.querySelector(".seller-track");
+
+    if (track) {
+
+        // 複製原本所有 Card
+        const originalCards = Array.from(track.children);
+
+        originalCards.forEach(function(card) {
+            const clone = card.cloneNode(true);
+            track.appendChild(clone);
+        });
+
+        // 計算第一組 Card 的總寬度
+        const loopPoint =
+            track.children[originalCards.length].offsetLeft -
+            track.children[0].offsetLeft;
+
+        let autoSpeed = 0.6;
+        let isDragging = false;
+        let isHovering = false;
+        let startX = 0;
+        let scrollStart = 0;
+
+        // 自動無限循環
+        function autoSlide() {
+
+            if (!isDragging && !isHovering) {
+
+                slider.scrollLeft += autoSpeed;
+
+                if (slider.scrollLeft >= loopPoint) {
+                    slider.scrollLeft -= loopPoint;
+                }
+            }
+
+            requestAnimationFrame(autoSlide);
+        }
+
+        autoSlide();
+
+        // 滑鼠移入暫停
+        slider.addEventListener("mouseenter", function() {
+            isHovering = true;
+        });
+
+        // 滑鼠移出繼續
+        slider.addEventListener("mouseleave", function() {
+            isHovering = false;
+        });
+
+        // 開始拖曳
+        slider.addEventListener("pointerdown", function(e) {
+            isDragging = true;
+            startX = e.clientX;
+            scrollStart = slider.scrollLeft;
+
+            slider.setPointerCapture(e.pointerId);
+        });
+
+        // 左右拖曳
+        slider.addEventListener("pointermove", function(e) {
+
+            if (!isDragging) return;
+
+            const distance = e.clientX - startX;
+
+            slider.scrollLeft = scrollStart - distance;
+
+            // 拖曳時也維持循環
+            if (slider.scrollLeft >= loopPoint) {
+                slider.scrollLeft -= loopPoint;
+                scrollStart -= loopPoint;
+            }
+
+            if (slider.scrollLeft <= 0) {
+                slider.scrollLeft += loopPoint;
+                scrollStart += loopPoint;
+            }
+        });
+
+        // 結束拖曳
+        slider.addEventListener("pointerup", function() {
+            isDragging = false;
+        });
+
+        slider.addEventListener("pointercancel", function() {
+            isDragging = false;
+        });
+
+    }
+}
+
+
+/* =====================================
+   OUR SPACE - INFINITE CAROUSEL
+===================================== */
+
+const spaceSection = document.querySelector("#ourSpaceCarousel");
+
+if (spaceSection) {
+
+    const track = spaceSection.querySelector(".our-space-track");
+
+    const slides = Array.from(
+        spaceSection.querySelectorAll(".space-slide")
+    );
+
+    const prevButton = spaceSection.querySelector(".space-prev");
+    const nextButton = spaceSection.querySelector(".space-next");
+
+    const total = slides.length;
+
+    let currentIndex = 0;
+    let startX = 0;
+    let endX = 0;
+    let isDragging = false;
+
+    /* MOTION SETTINGS */
+    const spaceReducedMotion = window.matchMedia(
+        "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    const spaceDesktop = window.matchMedia(
+        "(hover: hover) and (pointer: fine) and (min-width: 992px)"
+    ).matches;
+
+    /* CAROUSEL POSITION */
+    function updateSpaceCarousel() {
+
+        const width = track.clientWidth;
+
+        const step = width <= 576
+            ? Math.max(100, Math.min(width * 0.29, 120))
+            : Math.max(105, Math.min(width * 0.22, 230));
+
+        slides.forEach((slide, index) => {
+
+            let offset =
+                ((index - currentIndex + 2 + total) % total) - 2;
+
+            let distance = Math.abs(offset);
+
+            let scale =
+                distance === 0 ? 1 :
+                distance === 1 ? 0.88 : 0.76;
+
+            let opacity =
+                distance === 0 ? 1 :
+                distance === 1 ? 0.92 : 0.78;
+
+            slide.style.setProperty(
+                "--space-x",
+                `${offset * step}px`
+            );
+
+            slide.style.setProperty(
+                "--space-scale",
+                scale
+            );
+
+            slide.style.setProperty(
+                "--space-opacity",
+                opacity
+            );
+
+            slide.style.setProperty(
+                "--space-z",
+                10 - distance
+            );
+
+            slide.classList.remove("is-active");
+
+            slide.setAttribute(
+                "aria-hidden",
+                offset === 0 ? "false" : "true"
+            );
+
+        });
+
+        /* REPLAY TEXT ANIMATION */
+        requestAnimationFrame(() => {
+            slides[currentIndex].classList.add("is-active");
+        });
+
+    }
+
+    /* NEXT */
+    function nextSpaceSlide() {
+
+        currentIndex = (currentIndex + 1) % total;
+
+        updateSpaceCarousel();
+
+    }
+
+    /* PREVIOUS */
+    function prevSpaceSlide() {
+
+        currentIndex = (currentIndex - 1 + total) % total;
+
+        updateSpaceCarousel();
+
+    }
+
+    /* ARROW BUTTONS */
+    nextButton.addEventListener("click", nextSpaceSlide);
+
+    prevButton.addEventListener("click", prevSpaceSlide);
+
+
+    /* MOUSE AND TOUCH SWIPE */
+    track.addEventListener("pointerdown", function (event) {
+
+        startX = event.clientX;
+        endX = startX;
+
+        isDragging = true;
+
+        track.classList.add("is-dragging");
+
+        track.setPointerCapture(event.pointerId);
+
+    });
+
+    track.addEventListener("pointermove", function (event) {
+
+        if (!isDragging) return;
+
+        endX = event.clientX;
+
+    });
+
+    function finishSpaceSwipe() {
+
+        if (!isDragging) return;
+
+        const distance = endX - startX;
+
+        if (Math.abs(distance) > 45) {
+
+            if (distance < 0) {
+                nextSpaceSlide();
+            } else {
+                prevSpaceSlide();
+            }
+
+        }
+
+        isDragging = false;
+
+        track.classList.remove("is-dragging");
+
+    }
+
+    track.addEventListener("pointerup", finishSpaceSwipe);
+
+    track.addEventListener("pointercancel", finishSpaceSwipe);
+
+
+    /* KEYBOARD */
+    spaceSection.addEventListener("keydown", function (event) {
+
+        if (event.key === "ArrowRight") {
+            nextSpaceSlide();
+        }
+
+        if (event.key === "ArrowLeft") {
+            prevSpaceSlide();
+        }
+
+    });
+
+
+    /* 2.5D MOUSE TILT EFFECT*/
+
+    const spaceTiltItems = spaceSection.querySelectorAll(
+        ".space-slide-inner"
+    );
+
+    if (
+        spaceDesktop &&
+        !spaceReducedMotion &&
+        typeof VanillaTilt !== "undefined"
+    ) {
+
+        VanillaTilt.init(spaceTiltItems, {
+
+            max: 8,
+            reverse: true,
+            scale: 1.02,
+            speed: 500,
+            glare: true,
+            "max-glare": 0.15,
+            perspective: 1000,
+            gyroscope: false
+
+        });
+
+    }
+
+
+    /* RESPONSIVE */
+    window.addEventListener(
+        "resize",
+        updateSpaceCarousel
+    );
+
+
+    /* INITIALIZE */
+    updateSpaceCarousel();
+
+}

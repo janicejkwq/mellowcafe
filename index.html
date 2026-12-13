@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Kopi Kampung | Home</title>
+  <title>Mellow Cafe | Home</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
@@ -15,6 +15,12 @@
 </head>
 
 <body>
+
+  <!-- 0. LOADING SCREEN: my logo and a counter until the page is ready -->
+  <div class="loader" aria-hidden="true">
+    <img src="image/homepage image/LOGO SVG.svg" alt="" class="loader-logo">
+    <p class="loader-text">Loading <span class="loader-count">0</span>%</p>
+  </div>
 
   <nav class="navbar navbar-expand-lg bg-dark sticky-top" data-bs-theme="dark">
     <div class="container">
@@ -118,7 +124,7 @@
               Explore Menu
             </a>
 
-            <a href="contact.html" class="btn btn-hero-primary btn-lg px-4">
+            <a href="contact.html#reservation" class="btn btn-hero-primary btn-lg px-4">
               Reservation
             </a>
           </div>
@@ -129,10 +135,10 @@
 
   </header>
 
-  <main class="container my-5 why-section">
+  <main class="container mt-5 mb-5 pt-5">
 
     <h2 class="text-center mb-4">
-      Why people choose us
+      Why Choose Us ?
     </h2>
 
     <div class="row g-4">
@@ -190,13 +196,246 @@
 
   </section>
 
-  <footer class="bg-dark text-white py-4">
-    <div class="container text-center">
-      <small>&copy; 2026 Kopi Kampung</small>
+
+
+  <!-- SCENE: What Makes Us Special + Top 5 Cafe -->
+
+  <section class="scene">
+
+    <div class="scene-box">
+
+      <!-- PAGE 1: What Makes Us Special -->
+
+      <div class="special-content">
+
+        <h1>What Makes Us Special</h1>
+
+        <div class="special-text">
+
+          <h3>01. Quality in Every Cup</h3>
+          <p>
+            We focus on serving quality coffee with rich flavours,
+            making every cup worth enjoying.
+          </p>
+
+          <h3>02. Something for Everyone</h3>
+          <p>
+            From freshly brewed coffee to delicious desserts,
+            there is always something to enjoy at Mellow Café.
+          </p>
+
+          <h3>03. More Than Just a Café</h3>
+          <p>
+            We create a comfortable space where people can connect,
+            relax and enjoy their everyday moments.
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <!-- PAGE 2: Background Image -->
+
+      <div class="scene-panel"></div>
+
+
+      <!-- PAGE 2: Text -->
+
+      <div class="scene-text text-white">
+        <div class="container">
+          <h2>Top 5 Cafe In MALAYSIA</h2>
+
+          <p>
+            A Little Café with a Big Passion.
+            Mellow Café brings together quality coffee,
+            delicious desserts and a cosy atmosphere.
+          </p>
+        </div>
+      </div>
+
+
+      <!-- PAGE 2: Top 5 Award Image -->
+
+      <img src="image/homepage image/Rectangle 22.png" class="scene-photo" alt="Top 5 Award" loading="lazy">
+
+    </div>
+
+  </section>
+
+
+  <section class="top-seller-section">
+    <div class="top-seller-container">
+
+      <!-- Left Side: Text -->
+      <div class="top-seller-text">
+        <h2>Our Top Seller</h2>
+
+        <p>
+          Discover the drinks that everyone loves!
+          From rich and creamy coffee to refreshing
+          iced drinks, explore our customer favourites
+          and find your next favourite drink at Mellow Café.
+        </p>
+      </div>
+
+      <!-- Right Side: Image Slider -->
+      <div class="seller-slider" id="sellerSlider">
+      <div class="seller-track">
+
+          <!-- Card 1 -->
+          <div class="seller-card">
+            <div class="seller-card-image">
+              <img src="image/homepage image/latte.png" alt="Latte">
+            </div>
+
+            <div class="seller-card-info">
+              <h3>Latte</h3>
+              <div class="seller-card-details">
+                <span>✿ Top Pick</span>
+                <span>Hot | Cold</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 2 -->
+          <div class="seller-card">
+            <div class="seller-card-image">
+              <img src="image/homepage image/americano.png" alt="Americano">
+            </div>
+
+            <div class="seller-card-info">
+              <h3>Americano</h3>
+              <div class="seller-card-details">
+                <span>✿ Top Pick</span>
+                <span>Hot | Cold</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 3 -->
+          <div class="seller-card">
+            <div class="seller-card-image">
+              <img src="image/homepage image/mocha.png" alt="Mocha">
+            </div>
+
+            <div class="seller-card-info">
+              <h3>Mocha</h3>
+              <div class="seller-card-details">
+                <span>✿ Top Pick</span>
+                <span>Hot | Cold</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 4 -->
+          <div class="seller-card">
+            <div class="seller-card-image">
+              <img src="image/homepage image/macha.png" alt="Matcha">
+            </div>
+
+            <div class="seller-card-info">
+              <h3>Matcha Latte</h3>
+              <div class="seller-card-details">
+                <span>✿ Top Pick</span>
+                <span>Hot | Cold</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Card 5 -->
+          <div class="seller-card">
+            <div class="seller-card-image">
+              <img src="image/homepage image/thai latte.png" alt="Fifth Drink">
+            </div>
+
+            <div class="seller-card-info">
+              <h3>Thai Latte</h3>
+              <div class="seller-card-details">
+                <span>✿ Top Pick</span>
+                <span>Hot | Cold</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+
+
+  <footer class="bg-rose text-white py-5">
+    <div class="container">
+      <div class="row g-4">
+
+        <!-- 第 1 栏：Mellow Cafe 艺术字 Logo + 4 个社交媒体图标 -->
+        <div class="col-12 col-lg-4">
+          <p class="footer-brand mb-3">Mellow Cafe</p>
+
+          <!-- 社交媒体图标行：d-flex gap-3 让 4 个图标横向排列 -->
+          <div class="d-flex gap-3">
+            <a href="https://www.facebook.com/login/" target="_blank">
+              <img src="image/Contact us image/icon-facebook.png.png" alt="Facebook" width="30" height="30">
+            </a>
+            <a href="https://www.tiktok.com/login" target="_blank">
+              <img src="image/Contact us image/icon-tiktok.png.png" alt="TikTok" width="30" height="30">
+            </a>
+            <a href="https://web.whatsapp.com/" target="_blank">
+              <img src="image/Contact us image/icon-whatsapp.png.png" alt="WhatsApp" width="30" height="30">
+            </a>
+            <a href="https://www.instagram.com/accounts/login/" target="_blank">
+              <img src="image/Contact us image/icon-instagram.png.png" alt="Instagram" width="30" height="30">
+            </a>
+          </div>
+        </div>
+
+        <!-- 第 2 栏：Quick Links-->
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="h6 fw-bold mb-3">Quick Links</h3>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="index.html" class="text-white text-decoration-none">Home</a></li>
+            <li class="mb-2"><a href="about.html" class="text-white text-decoration-none">About Us</a></li>
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Menu</a></li>
+            <li class="mb-2"><a href="contact.html" class="text-white text-decoration-none">Contact Us</a></li>
+            <li class="mb-2"><a href="join.html" class="text-white text-decoration-none">Join Member</a></li>
+
+          </ul>
+        </div>
+
+        <!-- 第 3 栏：Category -->
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="h6 fw-bold mb-3">Category</h3>
+          <ul class="list-unstyled small">
+            <li class="mb-2"><a href="menu-coffee.html" class="text-white text-decoration-none">Coffee</a></li>
+            <li class="mb-2"><a href="menu-noncoffee.html" class="text-white text-decoration-none">Non-Coffee</a></li>
+            <li class="mb-2"><a href="menu-dessert.html" class="text-white text-decoration-none">Cakes</a></li>
+            <li class="mb-2"><a href="menu-dessert.html" class="text-white text-decoration-none">Pastries</a></li>
+            <li class="mb-2"><a href="menu-dessert.html" class="text-white text-decoration-none">Ice- Cream</a></li>
+          </ul>
+        </div>
+
+        <!-- 第 4 栏：Contact Us（联系资料与营业时间） -->
+        <div class="col-12 col-md-4 col-lg-4">
+          <h3 class="h6 fw-bold mb-3">Contact Us</h3>
+          <p class="small mb-2">Phone: 012-345-6789</p>
+          <p class="small mb-2">Email: mellowcafe@gmail.com</p>
+          <p class="small mb-2">Location: Lot 3.114 & E3.114, Level 3, Pavilion Pavilion, Persiaran Jalil Utama, Bukit
+            Jalil, 57000 Kuala Lumpur, Wilayah Persekutuan Kuala Lumpur</p>
+        </div>
+
+      </div>
     </div>
   </footer>
 
+
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery@3.7.1/dist/jquery.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jquery.ripples@0.6.3/dist/jquery.ripples.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/vanilla-tilt@1.8.1/dist/vanilla-tilt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/typed.js@2.1.0/dist/typed.umd.js"></script>
   <script src="js/script.js"></script>
 </body>
 
