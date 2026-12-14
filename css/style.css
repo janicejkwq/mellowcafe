@@ -270,10 +270,12 @@ nav {
         font-size: 20px;
         padding: 8px 20px !important;
         white-space: nowrap;
+
+        position: relative;
+        top: -15px;
     }
 
 }
-
 
 /* 23. LOADING SCREEN: my logo in the middle until the page is ready */
 .loader {
