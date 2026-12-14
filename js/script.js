@@ -1,27 +1,56 @@
-// LOADING SCREEN: count to 100, then fade out (first, so nothing below can stop it)
+
+// LOADING SCREEN: count to 100, then fade out
 const loader = document.querySelector(".loader");
+
 if (loader) {
-const count = loader.querySelector(".loader-count");
-let number = 0;
-let pageReady = false;
-window.addEventListener("load", function () {
-pageReady = true;
-});
-// COUNTER: add 1 every 12 ms; wait at 90 until the page is ready
-const timer = setInterval(function () {
-if (number < 90 || pageReady) {
-number = number + 1;
-count.textContent = number;
+
+    // CHECK: Is this page being refreshed?
+    const navigationType = performance.getEntriesByType("navigation")[0]?.type;
+
+    // Check whether user is returning from another page
+    const cameFromAnotherPage = sessionStorage.getItem("cameFromAnotherPage");
+
+    // Show loading when entering homepage directly or refreshing
+    if (!cameFromAnotherPage || navigationType === "reload") {
+
+        // Clear previous page record
+        sessionStorage.removeItem("cameFromAnotherPage");
+
+        const count = loader.querySelector(".loader-count");
+        let number = 0;
+        let pageReady = false;
+
+        window.addEventListener("load", function () {
+            pageReady = true;
+        });
+
+        // COUNTER: add 1 every 12 ms; wait at 90 until the page is ready
+        const timer = setInterval(function () {
+            if (number < 90 || pageReady) {
+                number = number + 1;
+                count.textContent = number;
+            }
+
+            if (number === 100) {
+                clearInterval(timer);
+                loader.classList.add("done");
+            }
+        }, 12);
+
+    } else {
+
+        // Skip loading when returning from another page
+        loader.classList.add("done");
+        sessionStorage.removeItem("cameFromAnotherPage");
+
+    }
 }
-if (number === 100) {
-clearInterval(timer);
-loader.classList.add("done");
-}
-}, 12); 
-}
+
 
 
 // contact
+
+
 
 const form = document.querySelector("#contact-form");
 const thanks = document.querySelector("#form-thanks");
@@ -80,7 +109,7 @@ if (slider) {
 
     if (track) {
 
-        // 複製原本所有 Card
+        // COPY THE HOLD Card
         const originalCards = Array.from(track.children);
 
         originalCards.forEach(function(card) {
@@ -88,7 +117,7 @@ if (slider) {
             track.appendChild(clone);
         });
 
-        // 計算第一組 Card 的總寬度
+        // CARCULATE THE CARD WIDTH
         const loopPoint =
             track.children[originalCards.length].offsetLeft -
             track.children[0].offsetLeft;
@@ -99,7 +128,7 @@ if (slider) {
         let startX = 0;
         let scrollStart = 0;
 
-        // 自動無限循環
+        // AUTOMATICALLY CHANGE AND LOAD
         function autoSlide() {
 
             if (!isDragging && !isHovering) {
@@ -116,17 +145,17 @@ if (slider) {
 
         autoSlide();
 
-        // 滑鼠移入暫停
+        // HOVER TO STOP
         slider.addEventListener("mouseenter", function() {
             isHovering = true;
         });
 
-        // 滑鼠移出繼續
+        // HOVER OUT TO CONTINUE
         slider.addEventListener("mouseleave", function() {
             isHovering = false;
         });
 
-        // 開始拖曳
+        // SLIDERS
         slider.addEventListener("pointerdown", function(e) {
             isDragging = true;
             startX = e.clientX;
@@ -135,7 +164,7 @@ if (slider) {
             slider.setPointerCapture(e.pointerId);
         });
 
-        // 左右拖曳
+        // SLIDER TO LEFT AND RIGHT
         slider.addEventListener("pointermove", function(e) {
 
             if (!isDragging) return;
@@ -144,7 +173,7 @@ if (slider) {
 
             slider.scrollLeft = scrollStart - distance;
 
-            // 拖曳時也維持循環
+            // DRAG AND ALSO CONTINUE CHANGING
             if (slider.scrollLeft >= loopPoint) {
                 slider.scrollLeft -= loopPoint;
                 scrollStart -= loopPoint;
@@ -156,7 +185,7 @@ if (slider) {
             }
         });
 
-        // 結束拖曳
+        // STOP FOR DRAG
         slider.addEventListener("pointerup", function() {
             isDragging = false;
         });

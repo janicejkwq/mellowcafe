@@ -42,7 +42,7 @@
         <!-- links go here in Step C -->
         <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
           <li class="nav-item">
-            <a class="nav-link" aria-current="page" href="index.html">HOME</a>
+            <a class="nav-link" aria-current="page" href="index.html"onclick="sessionStorage.setItem('cameFromAnotherPage', 'true')">HOME</a>
           </li>
           <li class="nav-item">
             <a class="nav-link" href="about.html">ABOUT US</a>
@@ -76,7 +76,7 @@
   </nav>
 
  
-<header class="hero-section">
+<header class="hero-section" id="homepage-hero">
 
     <!-- CAROUSEL: background images -->
     <div id="heroCarousel" class="carousel slide carousel-fade"
@@ -127,7 +127,10 @@
                     Visit Mellow Cafe or contact us for more information.
                 </p>
 
-                <div class="d-grid gap-2 d-sm-flex justify-content-start">
+
+<!-- ====================================================== -->
+                <div class="d-flex flex-row gap-2 justify-content-start">
+
                     <a href="https://web.whatsapp.com/" target="_blank" class="btn btn-hero-primary btn-lg px-4">
                         Whatsapp Us
                     </a>
