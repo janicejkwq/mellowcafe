@@ -8,20 +8,20 @@
  
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <!-- 标题字体：Abril Fatface -->
+  <!-- Abril Fatface -->
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Abril+Fatface&display=swap">
-  <!-- Footer Logo 艺术字体：Dancing Script -->
+  <!-- Dancing Script -->
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap">
-  <!-- 正文字体：Montserrat -->
+  <!-- Montserrat -->
   <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap">
 
-  <!-- 2. BOOTSTRAP 5.3.3 CSS（和老师一模一样） -->
+  <!-- BOOTSTRAP -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- 3. CSS 文件（必须放在 Bootstrap 下面，才能覆盖颜色） -->
+  <!-- CSS file (need to be under bootstrap) so color can work -->
   <link href="css/style.css" rel="stylesheet">
 </head>
 
@@ -126,7 +126,7 @@
                     Looking for a cosy place to relax and enjoy your favourite coffee? 
                     Visit Mellow Cafe or contact us for more information.
                 </p>
-<!-- ====================================================== -->
+
                 <div class="d-grid gap-2 d-sm-flex justify-content-start">
                     <a href="https://web.whatsapp.com/" target="_blank" class="btn btn-hero-primary btn-lg px-4">
                         Whatsapp Us
@@ -145,21 +145,19 @@
 
 
 
-  <!-- 第一部分：CONTACT INFO-->
+  <!-- CONTACT INFO -->
   <section class="bg-white py-5">
     <div class="container">
-
-      <!-- 标题区：左对齐（和 Wireframe 一样） -->
       <div class="mb-4">
         <h2 class="section-title mb-2">Contact Info</h2>
         <p class="mb-0">Have any questions? Contact us through phone, email.<br class="d-none d-md-inline">
            We will be happy to assist you.</p>
       </div>
 
-      <!-- 第一排卡片：3张并排（电脑版 1行3个 col-md-4，手机版 1行1个 col-12） -->
+      <!-- 3 card together（ pc 1=3 col-md-4，hp 1=1 col-12） -->
       <div class="row g-4 mb-4">
 
-        <!-- 卡片 1：Phone Number -->
+        <!-- Phone Number -->
         <div class="col-12 col-md-4">
           <div class="card card-beige h-100 border-0 p-3">
             <div class="card-body">
@@ -169,7 +167,7 @@
           </div>
         </div>
 
-        <!-- 卡片 2：Email -->
+        <!-- Email -->
         <div class="col-12 col-md-4">
           <div class="card card-beige h-100 border-0 p-3">
             <div class="card-body">
@@ -179,7 +177,7 @@
           </div>
         </div>
 
-        <!-- 卡片 3：Address -->
+        <!-- Address -->
         <div class="col-12 col-md-4">
           <div class="card card-beige h-100 border-0 p-3">
             <div class="card-body">
@@ -193,20 +191,20 @@
 
       </div>
 
-      <!-- 第二排卡片：1张全宽长方形卡片（Visit Us Anytime 营业时间） -->
+      <!-- Visit Us Anytime -->
       <div class="row">
         <div class="col-12">
           <div class="card card-beige border-0 p-3">
             <div class="card-body">
               <h3 class="section-title h5 fw-bold mb-3">Visit Us Anytime</h3>
 
-              <!-- 营业时间第 1 行：d-flex justify-content-between 让文字一左一右对齐 -->
+              <!-- opening hrs first line ：d-flex justify-content-between -->
               <div class="d-flex justify-content-between mb-2">
                 <span>Monday to Friday</span>
                 <span>10AM - 10PM</span>
               </div>
 
-              <!-- 营业时间第 2 行 -->
+              <!-- opening hrs sec line -->
               <div class="d-flex justify-content-between">
                 <span>Saturday &amp; Sunday</span>
                 <span>10AM - 10PM</span>
@@ -221,12 +219,12 @@
 
 
 
-  <!-- 第二部分：FIND YOUR WAY TO MELLOW -->
+  <!-- FIND YOUR WAY TO MELLOW -->
 
   <section class="bg-cream py-5">
     <div class="container">
 
-      <!-- 标题区 -->
+      <!-- section part -->
       <div class="mb-4">
         <h2 class="section-title mb-2">Find Your Way to Mellow</h2>
         <p class="mb-0">Stop by Mellow Cafe and enjoy a warm cup of coffee in a cosy environment.<br class="d-none d-md-inline">
@@ -248,75 +246,73 @@
   </section>
 
 
-  <!-- 第三部分：MAKE A RESERVATION-->
-  <!-- 加上 id="reservation"，janice 在 Hero 按钮写 href="#reservation" 跳过来 -->
+  <!-- MAKE A RESERVATION -->
 
   <section id="reservation" class="bg-white py-5">
     <div class="container">
 
-      <!-- 标题区 -->
+      <!-- Section -->
       <div class="mb-4">
         <h2 class="section-title mb-2">Make A Reservation</h2>
         <p class="mb-0">Planning a visit? Book your table in advance and enjoy a relaxing<br class="d-none d-md-inline">
           time at Mellow Cafe with coffee and desserts.</p>
       </div>
 
-      <!-- 居中表单大框：用老师的 row justify-content-center 写法 -->
+      <!-- fill box: row justify-content-center -->
       <div class="row justify-content-center">
         <div class="col-12 col-lg-8">
 
-          <!-- Soft Beige (#E2CAC0) 圆角大盒子 -->
+          <!-- Soft Beige (#E2CAC0) -->
           <div class="bg-beige rounded-4 p-4 p-md-5">
 
-            <!-- 表单：id="contact-form" 和 novalidate 完全对应老师的 script.js 验证与彩带效果 -->
+            <!-- form: id="contact-form" and novalidate /script.js -->
             <form id="contact-form" novalidate>
 
-              <!-- 表单内部 2 列网格（row g-3） -->
               <div class="row g-3">
 
-                <!-- 第 1 行左边：Name -->
+                <!-- first line left：Name -->
                 <div class="col-12 col-md-6">
                   <input type="text" class="form-control reservation-input"
                          id="name" placeholder="Name" required minlength="2">
                   <div class="invalid-feedback">Please type your name.</div>
                 </div>
 
-                <!-- 第 1 行右边：Email -->
+                <!-- first line right：Email -->
                 <div class="col-12 col-md-6">
                   <input type="email" class="form-control reservation-input"
                          id="email" placeholder="Email" required>
                   <div class="invalid-feedback">Please type a valid email.</div>
                 </div>
 
-                <!-- 第 2 行左边：Date -->
+                <!-- sec line left：Date -->
                 <div class="col-12 col-md-6">
                   <input type="text" class="form-control reservation-input"
                          id="date" placeholder="Date (e.g. 20 Dec 2026)" required>
                   <div class="invalid-feedback">Please enter your preferred date.</div>
                 </div>
 
-                <!-- 第 2 行右边：Time -->
+                <!-- first line right：Time -->
                 <div class="col-12 col-md-6">
                   <input type="text" class="form-control reservation-input"
                          id="time" placeholder="Time (e.g. 2:00 PM)" required>
                   <div class="invalid-feedback">Please enter your preferred time.</div>
                 </div>
 
-                <!-- 第 3 行左边：Guest -->
+                <!-- third line left：Guest -->
                 <div class="col-12 col-md-6">
                   <input type="text" class="form-control reservation-input"
                          id="guest" placeholder="Guest (e.g. 2 Pax)" required>
                   <div class="invalid-feedback">Please enter number of guests.</div>
                 </div>
 
-                <!-- 第 3 行右边：Table -->
+                <!-- third line right：Table -->
                 <div class="col-12 col-md-6">
                   <input type="text" class="form-control reservation-input"
                          id="table" placeholder="Table (e.g. Window / Indoor)" required>
                   <div class="invalid-feedback">Please choose a table preference.</div>
                 </div>
 
-                <!-- 第 4 行全宽：Remarks 备注 -->
+                <!-- fouth line：Remarks -->
                 <div class="col-12">
                   <textarea class="form-control reservation-textarea"
                             id="remarks" rows="4" placeholder="Remarks"></textarea>
@@ -324,7 +320,7 @@
 
               </div>
 
-              <!-- 底部居中按钮：Book Now -->
+              <!-- Book Now -->
               <div class="text-center mt-4">
                 <button type="submit" class="btn btn-book px-5 py-2"
                         data-bs-toggle="tooltip"
@@ -333,7 +329,7 @@
                 </button>
               </div>
 
-              <!-- 提交成功提示框：提交成功后会自动显示并喷彩带 -->
+              <!-- effect -->
               <div id="form-thanks" class="alert alert-success d-none mt-3 text-center" role="alert">
                 Thank you! Your reservation at Mellow Cafe has been received.
               </div>
@@ -349,25 +345,23 @@
 
 
 
-  <!-- 第四部分：FREQUENTLY ASKED QUESTION -->
+  <!-- FREQUENTLY ASKED QUESTION -->
 
   <section id="FAQ" class="bg-cream py-5">
     <div class="container">
 
-      <!-- 左右两栏布局：左边占 4 格 (col-lg-4)，右边手风琴占 8 格 (col-lg-8) -->
       <div class="row g-4 g-lg-5 align-items-start">
 
-        <!-- 左栏：FAQ 大标题 + 小字 -->
+        <!-- FAQ section -->
         <div class="col-12 col-lg-4">
           <h2 class="section-title mb-3">Frequently<br>asked question</h2>
           <p class="mb-0">Have questions? Here are some answers to help you plan your visit to Mellow Cafe.</p>
         </div>
 
-        <!-- 右栏：7条折叠问题 Bootstrap Accordion 结构） -->
         <div class="col-12 col-lg-8">
           <div class="accordion" id="faq">
 
-            <!-- 问题 1 -->
+            <!-- Q1 -->
             <div class="accordion-item">
               <h3 class="accordion-header">
                 <button class="accordion-button collapsed" type="button"
@@ -382,7 +376,7 @@
               </div>
             </div>
 
-            <!-- 问题 2 -->
+            <!-- Q2 -->
             <div class="accordion-item">
               <h3 class="accordion-header">
                 <button class="accordion-button collapsed" type="button"
@@ -397,7 +391,7 @@
               </div>
             </div>
 
-            <!-- 问题 3 -->
+            <!-- Q3 -->
             <div class="accordion-item">
               <h3 class="accordion-header">
                 <button class="accordion-button collapsed" type="button"
@@ -412,7 +406,7 @@
               </div>
             </div>
 
-            <!-- 问题 4 -->
+            <!-- Q4 -->
             <div class="accordion-item">
               <h3 class="accordion-header">
                 <button class="accordion-button collapsed" type="button"
@@ -427,7 +421,7 @@
               </div>
             </div>
 
-            <!-- 问题 5 -->
+            <!-- Q5 -->
             <div class="accordion-item">
               <h3 class="accordion-header">
                 <button class="accordion-button collapsed" type="button"
@@ -442,7 +436,7 @@
               </div>
             </div>
 
-            <!-- 问题 6 -->
+            <!-- Q6 -->
             <div class="accordion-item">
               <h3 class="accordion-header">
                 <button class="accordion-button collapsed" type="button"
@@ -457,7 +451,7 @@
               </div>
             </div>
 
-            <!-- 问题 7 -->
+            <!-- Q7 -->
             <div class="accordion-item">
               <h3 class="accordion-header">
                 <button class="accordion-button collapsed" type="button"
@@ -482,17 +476,16 @@
 
 
 
-  <!-- 第五部分：FOOTER 底部栏  -->
+  <!-- FOOTER -->
 
   <footer class="bg-rose text-white py-5">
     <div class="container">
       <div class="row g-4">
 
-        <!-- 第 1 栏：Mellow Cafe 艺术字 Logo + 4 个社交媒体图标 -->
+        <!-- Mellow Cafe Logo + 4 Social logo -->
         <div class="col-12 col-lg-4">
           <p class="footer-brand mb-3">Mellow Cafe</p>
 
-          <!-- 社交媒体图标行：d-flex gap-3 让 4 个图标横向排列 -->
           <div class="d-flex gap-3">
             <a href="https://www.facebook.com/login/" target="_blank">
               <img src="image/Contact us image/icon-facebook.png.png" alt="Facebook" width="30" height="30">
@@ -509,7 +502,7 @@
           </div>
         </div>
 
-        <!-- 第 2 栏：Quick Links-->
+        <!-- Quick Links -->
         <div class="col-6 col-md-4 col-lg-2">
           <h3 class="h6 fw-bold text-white mb-3">Quick Links</h3>
           <ul class="list-unstyled small">
@@ -522,7 +515,7 @@
           </ul>
         </div>
 
-        <!-- 第 3 栏：Category -->
+        <!-- Category -->
         <div class="col-6 col-md-4 col-lg-2">
           <h3 class="h6 fw-bold text-white mb-3">Category</h3>
           <ul class="list-unstyled small">
@@ -534,7 +527,7 @@
           </ul>
         </div>
 
-        <!-- 第 4 栏：Contact Us -->
+        <!-- Contact Us -->
         <div class="col-12 col-md-4 col-lg-4">
           <h3 class="h6 fw-bold text-white mb-3">Contact Us</h3>
           <p class="small mb-2">Phone: 012-345-6789</p>
@@ -548,7 +541,6 @@
 
 
 
-  <!-- 底部 JS 文件：完全照搬老师的 contact.html，保证表单验证 + 彩带特效正常 -->
 
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js"></script>

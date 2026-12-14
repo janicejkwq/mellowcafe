@@ -21,51 +21,47 @@ loader.classList.add("done");
 }
 
 
-// 老师原本 js/script.js 里的代码（不用改，直接保留在 js/script.js 里）：
+// contact
 
 const form = document.querySelector("#contact-form");
 const thanks = document.querySelector("#form-thanks");
 
-// 如果当前网页有这个表单，才执行里面的代码（这样其他页面共用同一个 script.js 也不会报错）
+// only website have this form will be working
 if (form) {
-  // 当用户点击 "Book Now"（submit 提交表单）时触发
+  // Book Now
   form.addEventListener("submit", function (event) {
-    // 阻止浏览器默认刷新页面（不然提示框和彩带一闪就没了）
+    // avoid refresh page
     event.preventDefault();
 
-    // form.checkValidity() 会自动检查 HTML 里所有写了 required 的格子有没有填对
+    // form.checkValidity() will check write required in box (in html)
     if (form.checkValidity()) {
-      // 【情况 A：全部必填资料都填好了】
-      // 1. 删掉 d-none，让绿色的 "Thank you! Your reservation..." 成功提示框显示出来
+      // all form be fill
+      // Thank you! Your reservation...
       thanks.classList.remove("d-none");
 
-      // 2. 清空表单里刚刚填的文字，并移除红色错误边框
+      // reset and remove alert
       form.reset();
       form.classList.remove("was-validated");
 
-      // 3. 喷出庆祝彩带烟花（调用 HTML 底部引入的 canvas-confetti 库）
+      //effect canvas-confetti
       confetti({
-        particleCount: 120,           // 彩带数量（想多一点可以改 150）
-        spread: 70,                   // 散开角度
-        origin: { y: 0.7 },           // 从屏幕偏下方 70% 的高度往上喷
-        disableForReducedMotion: true // 尊重系统“减少动画”设置（老师原本的设定）
+        particleCount: 120,          
+        spread: 70,                  
+        origin: { y: 0.7 },           
+        disableForReducedMotion: true
       });
 
     } else {
-      // 【情况 B：有资料没填，或 Email 格式不对】
-      // 1. 确保绿色成功提示框保持隐藏
+      // fill incorrect hide green feedback
       thanks.classList.add("d-none");
 
-      // 2. 加上 Bootstrap 的 was-validated 类，HTML 里写的红字（invalid-feedback）就会自动跳出来
+
       form.classList.add("was-validated");
     }
   });
 }
 
-// =====================================================================
-// 2. TOOLTIPS 鼠标悬停小提示（完全照搬老师 script.js）
-// =====================================================================
-// 开启地图图片和 Book Now 按钮上的 data-bs-toggle="tooltip" 黑色小气泡提示
+// tips for book now
 const tips = document.querySelectorAll('[data-bs-toggle="tooltip"]');
 tips.forEach(function (tip) {
   new bootstrap.Tooltip(tip);
@@ -173,29 +169,29 @@ if (slider) {
 }
 
 
-// =====================================================================
-// 3. DESSERT PAGE TAB 自动切换（让 Footer 的 Pastries / Ice Cream 链接直接打开对应分页）
-// =====================================================================
+
+// 3. DESSERT PAGE TAB , Footer Pastries Ice Cream 
+
 function openDessertTab() {
-  // 1. 抓取当前网址最后面的 #名字（例如 "#tabPastries" 或 "#tabIceCream"）
+  // 1. exp: "#tabPastries" or "#tabIceCream"）
   const hash = window.location.hash;
 
-  // 2. 如果网址后面有带 #名字，才继续执行
+  // 2. only have (tab) only can work
   if (hash) {
-    // 3. 在网页里找拥有对应 data-bs-target 的按钮（例如 data-bs-target="#tabPastries"）
+    // 3. data-bs-target="#tabPastries"）
     const tabButton = document.querySelector('[data-bs-target="' + hash + '"]');
 
-    // 4. 如果有找到这个按钮，就调用 Bootstrap 内置的 Tab 功能把它切换出来
+    // 4. if have have tab，will use Bootstrap inside Tab funtion to pop up (show page)
     if (tabButton) {
       new bootstrap.Tab(tabButton).show();
     }
   }
 }
 
-// 情况 A：用户从别的页面（例如 contact.html）点链接跳过来时，网页一加载就自动切换
+// exp a: contact.html clicl link ，page auto switch
 openDessertTab();
 
-// 情况 B：如果用户人已经在 menu-dessert.html 里面，往下滑点 Footer 链接时，也立刻切换
+// exp b：if user in menu-dessert.html，click footer link，also will switch
 window.addEventListener("hashchange", openDessertTab);
 
 
