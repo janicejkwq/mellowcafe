@@ -262,7 +262,17 @@ nav {
     color: var(--brand-cream);
 }
 
+/* Homepage Hero - Mobile Buttons */
 
+@media (max-width: 576px) {
+
+    #homepage-hero .btn-hero-primary {
+        font-size: 20px;
+        padding: 8px 20px !important;
+        white-space: nowrap;
+    }
+
+}
 
 
 /* 23. LOADING SCREEN: my logo in the middle until the page is ready */
@@ -575,28 +585,57 @@ transition: none;
   font-size: 12px;
 }
 
+/* Phone Size */
+@media (max-width: 576px) {
+
+  .top-seller-section {
+    padding-top: 70px;
+    padding-bottom: 60px;
+  }
+
+  .top-seller-container {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 25px;
+    padding-left: 20px;
+    padding-right: 0;
+  }
+
+  .top-seller-text {
+    width: 100%;
+    padding-right: 20px;
+  }
+
+  .seller-slider {
+    width: 100%;
+  }
+
+}
+
+
+
 @media (max-width: 768px) {
 
-  /* What Makes Us Special 第一頁 */
+  /* What Makes Us Special FIRST PART */
   .special-content h1 {
-    font-size: 30px;
+    font-size: 38px;
   }
 
   .special-text h3 {
-    font-size: 22px;
+    font-size: 20px;
   }
 
   .special-text p {
     font-size: 14px;
   }
 
-  /* 第二頁 Top 5 文字 */
+  /* SECOND PART  */
   .scene-text {
     width: 90%;
   }
 
   .scene-text h2 {
-    font-size: 30px;
+    font-size: 32px;
   }
 
   .scene-text p {
@@ -644,6 +683,19 @@ transition: none;
     z-index: 0;
 }
 
+/* Dark Overlay */
+
+.member-hero::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.25);
+    z-index: 1;
+    pointer-events: none;
+}
 
 
 /* Hero Content */
@@ -666,7 +718,7 @@ transition: none;
     font-family: var(--font-heading);
     font-size: 64px;
     font-weight: 400;
-    color: var(--brand-black);
+    color: var(--brand-cream);
 }
 
 /* Hero Description */
@@ -675,7 +727,7 @@ transition: none;
     font-family: var(--font-body);
     font-size: 20px;
     font-weight: 400;
-    color: var(--brand-black);
+    color: var(--brand-cream);
 }
 
 /* Mobile Hero */
@@ -686,6 +738,10 @@ transition: none;
         height: 750px;
         min-height: 750px;
         align-items: flex-end;
+    }
+
+    .member-hero-bg {
+        object-position: 50% center;
     }
 
     .member-hero .container.member-hero-content {
@@ -699,6 +755,9 @@ transition: none;
         width: 100%;
     }
 
+     .member-hero-bg {
+        object-fit: cover;
+    }
 }
 
 /* JOIN MEMBER HERO BUTTON */
